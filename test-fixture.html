@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="styles.css"></head><body>
+<script>
+localStorage.setItem('alkears_portal_v1', JSON.stringify({
+ profile:{name:'테스트 학생',age:'18',gender:'여성',year:'4',semester:'2',major:'불',specialization:'용암',elective1:'전술교련학',elective2:'연금술'},
+ stats:{마나:50,체력:45,재련:20,연금:33,전술:60,리더십:30,마법역사학:25,성품:80},
+ battle:{win:2,draw:1,loss:1,exp:55,history:[
+ {opponent:'데르할 프레하',opponentId:'p',result:'win',rounds:3,exp:20,date:'2026-12-01T00:00:00Z'},
+ {opponent:'귀네슈어 코헨',opponentId:'c',result:'loss',rounds:4,exp:2,date:'2026-12-02T00:00:00Z'},
+ {opponent:'데르할 프레하',opponentId:'p',result:'draw',rounds:5,exp:5,date:'2026-12-03T00:00:00Z'}]},
+ exploration:{collected:['garden-01','library-01'],visitedAreas:['garden','library'],attempts:[{success:true,area:'중앙 정원'},{success:false,area:'도서관 구관'},{success:true,area:'도서관 구관'}]},
+ academic:{years:{'1':{midterm:{score:80},final:{score:90},schoolLifeScore:85},'4':{midterm:{score:75},final:null,schoolLifeScore:90}}},
+ userNote:{source:'메인 스토리 진행: 교내 대련전 예선 참가 예정. 프레하와 협력 관계.',compressed:''},
+ aptitude:{major:'불',electives:['전술교련학','연금술']}
+}));
+</script>

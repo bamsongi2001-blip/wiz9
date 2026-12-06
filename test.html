@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="마법학교 알케어스 공식 학생 포털" />
+  <title>마법학교 알케어스 | 학생 포털</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="알케어스 홈">
+        <span class="brand-mark">A</span>
+        <span><strong>ALKEARS</strong><small>MAGIC ACADEMY</small></span>
+      </a>
+      <div class="sidebar-label">STUDENT PORTAL</div>
+      <nav class="main-nav" aria-label="주 메뉴">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> 포털 홈</button>
+        <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span> 학생 정보</button>
+        <button class="nav-item" data-view="aptitude"><span class="nav-icon">✧</span> 속성 적성 검사</button>
+        <button class="nav-item" data-view="curriculum"><span class="nav-icon">▤</span> 학사 안내</button>
+        <button class="nav-item" data-view="calendar"><span class="nav-icon">▦</span> 학사 일정표</button>
+        <button class="nav-item" data-view="exams"><span class="nav-icon">✎</span> 시험 및 성적</button>
+        <button class="nav-item" data-view="characters"><span class="nav-icon">♙</span> 인물 사전</button>
+        <button class="nav-item" data-view="records"><span class="nav-icon">▣</span> 학생 기록실</button>
+        <button class="nav-item" data-view="battle"><span class="nav-icon">⚔</span> 전투 시뮬레이터</button>
+        <button class="nav-item" data-view="exploration"><span class="nav-icon">⌖</span> 탐험 및 수집</button>
+        <button class="nav-item" data-view="usernote"><span class="nav-icon">✂</span> 유저노트 압축기</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-symbol">✦</span>
+          <strong>신입생 안내</strong>
+          <p>알케어스에서의 학교생활에 필요한 기본 정보를 확인하세요.</p>
+          <button class="text-button" data-view="curriculum">학사 안내 보기 →</button>
+        </div>
+        <div class="sidebar-foot">© ALKEARS ACADEMY<br><span>UNOFFICIAL FAN-MADE PORTAL</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="메뉴 열기">☰</button>
+        <div class="breadcrumb"><span>ALKEARS</span><i>/</i><strong id="breadcrumbCurrent">포털 홈</strong></div>
+        <div class="topbar-right">
+          <span class="system-status"><b></b> 학생 포털 운영 중</span>
+          <button class="avatar-button" data-view="profile" title="학생 정보">학생</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="view active" id="view-home">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <div class="eyebrow"><span></span> WELCOME TO ALKEARS</div>
+              <h1>당신의 가능성이<br><em>마법이 되는 곳.</em></h1>
+              <p>마법학교 알케어스 공식 학생 포털입니다.<br>수업과 성장, 그리고 새로운 만남을 이곳에서 기록하세요.</p>
+              <button class="primary-button" data-view="profile">학생 정보 확인하기 <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+              <div class="sigil">✧</div><div class="sigil-small">✦</div>
+              <div class="hero-rune">A</div>
+              <div class="hero-caption">ARCANE STUDIES<br><strong>EST. 307 M.E.</strong></div>
+            </div>
+            <div class="hero-index">01 <span>/</span> 08</div>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow muted">MY ACADEMY</div><h2>학생 현황</h2></div><span class="updated-label" id="lastSaved">아직 등록된 학생 정보가 없습니다.</span></div>
+          <div class="dashboard-grid">
+            <article class="student-card card">
+              <div class="card-topline"><span class="mini-label">STUDENT PROFILE</span><span class="status-pill" id="profileStatus">미등록</span></div>
+              <div class="student-identity"><div class="student-monogram" id="homeMonogram">?</div><div><h3 id="homeName">이름을 등록해주세요</h3><p id="homeGrade">1학년 · 1학기</p></div></div>
+              <div class="student-divider"></div>
+              <div class="data-pair"><span>전공 속성</span><strong id="homeMajor">미선택</strong></div>
+              <div class="data-pair"><span>선택과목</span><strong id="homeElectives">미선택</strong></div>
+              <button class="subtle-button full" data-view="profile">학생 정보 열람 <span>→</span></button>
+            </article>
+            <article class="quick-card card">
+              <div class="card-topline"><span class="mini-label">ACADEMIC GUIDE</span><span class="line-icon">▤</span></div>
+              <h3>알케어스 학사 안내</h3>
+              <p>학기 구성부터 승급 시험, 전공 심화 과정까지 학교생활의 기본 규칙을 확인하세요.</p>
+              <button class="text-button" data-view="curriculum">교육 과정 확인하기 →</button>
+            </article>
+            <article class="quick-card card accent-card">
+              <div class="card-topline"><span class="mini-label">APTITUDE</span><span class="line-icon">✧</span></div>
+              <h3>나에게 맞는 마법은?</h3>
+              <p>간단한 적성 검사를 통해 어울리는 전공 속성과 선택과목을 추천받아 보세요.</p>
+              <button class="text-button" data-view="aptitude">적성 검사 시작하기 →</button>
+            </article>
+          </div>
+
+          <div class="section-heading lower-heading"><div><div class="eyebrow muted">STUDENT LIFE</div><h2>학교생활 바로가기</h2></div></div>
+          <div class="shortcut-grid">
+            <button class="shortcut card" data-view="characters"><span>♙</span><strong>인물 사전</strong><small>학생과 교직원 정보</small><b>→</b></button>
+            <button class="shortcut card" data-view="records"><span>▣</span><strong>학생 기록실</strong><small>스탯과 개인 기록 관리</small><b>→</b></button>
+            <button class="shortcut card" data-view="curriculum"><span>✎</span><strong>수강 및 승급</strong><small>교과목과 승급 기준</small><b>→</b></button>
+            <button class="shortcut card" data-view="exams"><span>▤</span><strong>중간·기말 시험</strong><small>승급 시험지와 성적 확인</small><b>→</b></button>
+            <button class="shortcut card" data-view="battle"><span>⚔</span><strong>전투 시뮬레이터</strong><small>캐릭터·몬스터와 턴제 대련</small><b>→</b></button>
+            <button class="shortcut card" data-view="exploration"><span>⌖</span><strong>탐험 및 수집</strong><small>학교 곳곳의 숨겨진 마력 수집품</small><b>→</b></button>
+            <button class="shortcut card" data-view="calendar"><span>▦</span><strong>학사 일정표</strong><small>3학기 운영 및 승급 시험 일정</small><b>→</b></button>
+            <button class="shortcut card" data-view="usernote"><span>✂</span><strong>유저노트 압축기</strong><small>긴 설정과 기록을 정리하고 압축</small><b>→</b></button>
+          </div>
+          <div class="notice-strip"><span class="notice-icon">!</span><p><strong>안내</strong> 이 포털은 개인 플레이 기록을 브라우저에 저장하는 초기 버전입니다. 브라우저 데이터 삭제 또는 다른 기기 사용 시 기록이 사라질 수 있으니 학생 기록실에서 JSON 백업을 보관하세요.</p></div>
+        </section>
+
+        <section class="view" id="view-profile">
+          <div class="page-intro profile-page-intro"><div class="eyebrow muted">OFFICIAL STUDENT RECORD</div><h1>학생 정보</h1><p>알케어스 학적부에 등록된 공식 학생 정보입니다. 이 화면은 열람 전용으로 제공됩니다.</p></div>
+          <article class="profile-hero-card">
+            <div class="profile-hero-top"><span class="mini-label">ALKEARS ACADEMY · STUDENT DOSSIER</span><span class="profile-readonly-badge">▣ 열람 전용</span></div>
+            <div class="profile-hero-main">
+              <div class="profile-portrait-frame"><div id="profilePortrait" class="profile-portrait male" aria-hidden="true"></div></div>
+              <div class="profile-hero-copy">
+                <div class="profile-status-line"><span id="profileStatusText">재학생</span><span id="profileYearLabel">1학년</span><span id="profileSemesterLabel">1학기</span></div>
+                <h2 id="profileDisplayName">학생 정보 미등록</h2>
+                <p id="profileDisplaySubline">알케어스 학생 기록이 아직 배정되지 않았습니다.</p>
+                <div class="profile-pills"><span id="profileMajorPill">전공 미정</span><span id="profileElectivesPill">선택과목 미정</span></div>
+              </div>
+              <div class="profile-crest" aria-hidden="true"><span>✧</span><strong>ALKEARS</strong><small>OFFICIAL<br>RECORD</small></div>
+            </div>
+          </article>
+          <div class="profile-overview-grid">
+            <article class="card profile-detail-card">
+              <div class="profile-section-heading"><div><span class="mini-label">01 / IDENTITY</span><h2>기본 정보</h2></div><span>◉</span></div>
+              <div class="profile-fact-grid">
+                <div class="profile-fact"><span>학생 이름</span><strong id="profileFactName">미등록</strong></div>
+                <div class="profile-fact"><span>나이</span><strong id="profileFactAge">미등록</strong></div>
+                <div class="profile-fact"><span>전투 외형</span><strong id="profileFactGender">남성</strong></div>
+                <div class="profile-fact"><span>현재 학년</span><strong id="profileFactYear">1학년</strong></div>
+                <div class="profile-fact"><span>현재 학기</span><strong id="profileFactSemester">1학기</strong></div>
+                <div class="profile-fact"><span>학생 신분</span><strong id="profileFactStatus">재학생</strong></div>
+              </div>
+            </article>
+            <article class="card profile-detail-card">
+              <div class="profile-section-heading"><div><span class="mini-label">02 / SPECIALIZATION</span><h2>전공 및 수강 과목</h2></div><span>✧</span></div>
+              <div class="profile-major-panel"><span>주전공 속성</span><strong id="profileFactMajor">미선택</strong><p id="profileSpecializationText">심화 / 복수전공 미선택</p></div>
+              <div class="profile-elective-heading">필수 선택과목</div>
+              <div id="profileElectiveList" class="profile-elective-list"></div>
+            </article>
+          </div>
+          <article class="card profile-stats-card">
+            <div class="profile-section-heading"><div><span class="mini-label">03 / GROWTH STATUS</span><h2>성장 현황</h2></div><span class="profile-stat-caption">학생 기록실 기준 · 항목별 100점</span></div>
+            <div id="profileStatOverview" class="profile-stat-overview"></div>
+            <p class="profile-stat-note">성장 수치는 전투와 탐험 등 학교 활동에 따라 반영됩니다. 학생 정보 화면에서는 수치를 변경할 수 없습니다.</p>
+          </article>
+          <div class="notice-strip profile-readonly-note"><span class="notice-icon">i</span><p><strong>공식 학적부 안내</strong> 학생 정보는 학교에 등록된 기록입니다. 이용자는 이 화면에서 정보를 직접 수정할 수 없으며, 변경이 필요한 경우 포털 관리자에게 문의하세요.</p></div>
+        </section>
+
+        <section class="view" id="view-aptitude">
+          <div class="page-intro"><div class="eyebrow muted">MAGIC APTITUDE</div><h1>속성 적성 검사</h1><p>선택한 답변을 바탕으로 어울리는 전공 속성과 선택과목을 추천합니다.</p></div>
+          <div id="quizIntro" class="quiz-intro card"><div class="quiz-orb">✧</div><div><span class="mini-label">ALKEARS APTITUDE TEST</span><h2>당신의 마법적 재능은?</h2><p>총 8개의 질문으로 구성되어 있습니다. 정답은 없으니 평소 자신의 성향에 가까운 답을 선택하세요.</p><div class="quiz-meta"><span>◷ 약 3분</span><span>✦ 속성 5종</span><span>▤ 선택과목 4종</span></div><button class="primary-button" id="startQuiz">검사 시작하기 <span>→</span></button></div></div>
+          <div id="quizArea" class="card quiz-card hidden">
+            <div class="quiz-progress-head"><span class="mini-label" id="quizCount">QUESTION 01 / 08</span><span id="quizPercent">0%</span></div>
+            <div class="progress-track"><div id="quizProgress" class="progress-fill"></div></div>
+            <h2 id="quizQuestion">질문</h2>
+            <div id="quizOptions" class="quiz-options"></div>
+            <div class="quiz-controls"><button class="subtle-button" id="quizPrev" disabled>← 이전</button><button class="primary-button" id="quizNext" disabled>다음 질문 →</button></div>
+          </div>
+          <div id="quizResult" class="hidden"></div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p>검사 결과는 캐릭터 설정과 플레이 방향을 정하기 위한 참고용 추천이며 공식 학생 정보에는 자동 반영되지 않습니다. 공식 학적 정보는 포털 관리자가 배포 설정으로 지정합니다.</p></div>
+        </section>
+
+        <section class="view" id="view-curriculum">
+          <div class="page-intro"><div class="eyebrow muted">ACADEMIC INFORMATION</div><h1>학사 안내</h1><p>마법학교 알케어스의 학년 구성과 교육 과정, 승급 기준을 안내합니다.</p></div>
+          <div class="curriculum-hero card"><div><span class="mini-label">ACADEMIC SYSTEM</span><h2>6년의 배움, 나만의 마법을 완성하다.</h2><p>모든 학생은 1학년 신입생으로 입학하며, 6학년까지 교육 과정을 이수합니다.</p></div><div class="year-stamp">06<small>YEARS</small></div></div>
+          <div class="info-grid three-col">
+            <article class="info-tile card"><span>01</span><h3>총 6학년</h3><p>1학년 입학부터 6학년 졸업까지 진행됩니다.</p></article>
+            <article class="info-tile card"><span>02</span><h3>연간 3학기</h3><p>한 학기는 60일이며, 학기 사이 20일의 방학이 있습니다.</p></article>
+            <article class="info-tile card"><span>03</span><h3>선택과목 2개</h3><p>전공 속성 교육과 함께 선택과목 2개를 필수 수강합니다.</p></article>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow muted">PROMOTION</div><h2>승급 및 시험</h2></div></div>
+          <article class="card detail-card">
+            <p class="detail-lead">다음 학년으로 진학하기 위해서는 한 해 동안 두 번의 승급 시험과 학교생활 평가를 거쳐야 합니다.</p>
+            <div class="weight-list">
+              <div class="weight-row"><div><strong>1학기 말 중간 승급 시험</strong><small>중간 평가</small></div><strong class="weight-value">30%</strong><div class="weight-bar"><i style="width:30%"></i></div></div>
+              <div class="weight-row"><div><strong>3학기 말 기말 승급 시험</strong><small>기말 평가</small></div><strong class="weight-value">50%</strong><div class="weight-bar"><i style="width:50%"></i></div></div>
+              <div class="weight-row"><div><strong>평소 학교생활</strong><small>수업 및 학교생활 평가</small></div><strong class="weight-value">20%</strong><div class="weight-bar"><i style="width:20%"></i></div></div>
+            </div>
+            <div class="caution-note">종합 점수가 기준에 미달하면 유급 또는 퇴학 처리가 될 수 있습니다.</div>
+          </article>
+          <div class="section-heading"><div><div class="eyebrow muted">CORE CLASSES</div><h2>전공 및 선택과목</h2></div></div>
+          <div class="info-grid two-col">
+            <article class="card subject-card"><div class="subject-icon fire">♨</div><div><span class="mini-label">MAJOR · 1–3학년</span><h3>전공 속성 교육</h3><p>불 · 물 · 바람 · 땅 · 나무 중 하나를 선택합니다. 기본 사용 가능 스킬은 3개입니다.</p></div></article>
+            <article class="card subject-card"><div class="subject-icon metal">⚒</div><div><span class="mini-label">ELECTIVE</span><h3>재련술</h3><p>무기 관리와 물리 전투력 향상에 관련된 과목입니다. 4학년 금속 속성 선택 조건입니다.</p></div></article>
+            <article class="card subject-card"><div class="subject-icon potion">⚗</div><div><span class="mini-label">ELECTIVE</span><h3>연금술</h3><p>포션 및 특수 시약 제작 능력을 기릅니다. 4학년 독 속성 선택 조건입니다.</p></div></article>
+            <article class="card subject-card"><div class="subject-icon tactics">⚔</div><div><span class="mini-label">ELECTIVE</span><h3>전술교련학</h3><p>전술과 리더십, 실전 전투 능력을 기르는 과목입니다.</p></div></article>
+            <article class="card subject-card"><div class="subject-icon history">▤</div><div><span class="mini-label">ELECTIVE</span><h3>마법역사학</h3><p>승급 시험 가산점과 특수 탐색 선택지에 관련된 과목입니다.</p></div></article>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow muted">ADVANCED STUDIES</div><h2>4학년 속성 심화</h2></div></div>
+          <article class="card detail-card">
+            <p class="detail-lead">4학년에는 기존 전공 속성을 심화하거나 서브 속성을 결합하는 복수전공을 선택할 수 있습니다.</p>
+            <div class="special-grid">
+              <div class="special-item"><span class="element-dot fire-dot"></span><div><strong>불</strong><p>태양 심화 / 용암(땅 속성 복수전공 필요)</p></div></div>
+              <div class="special-item"><span class="element-dot water-dot"></span><div><strong>물</strong><p>얼음(바람 복수전공 필요) / 안개(불 복수전공 필요)</p></div></div>
+              <div class="special-item"><span class="element-dot earth-dot"></span><div><strong>땅</strong><p>금속(재련술 필요) / 땅 마스터(스킬 +2)</p></div></div>
+              <div class="special-item"><span class="element-dot wind-dot"></span><div><strong>바람</strong><p>바람 마스터(스킬 +2)</p></div></div>
+              <div class="special-item"><span class="element-dot wood-dot"></span><div><strong>나무</strong><p>독(연금술 필요) / 치유(선행 스탯 200 필요)</p></div></div>
+            </div>
+          </article>
+          <div class="section-heading"><div><div class="eyebrow muted">GRADUATION</div><h2>6학년 전공 마스터</h2></div></div>
+          <article class="card detail-card"><p class="detail-lead">전공 속성의 기본 스킬은 3개입니다. 4학년 마스터 과정에서 2개, 6학년 전공 마스터에서 2개가 추가되며 최종 최대치는 7개입니다.</p><div class="skill-summary"><div><span>기본 스킬</span><strong>3개</strong><small>1~3학년 기본 전공</small></div><div><span>4학년 마스터</span><strong>+2개</strong><small>땅·바람 마스터 과정 선택 시</small></div><div><span>6학년 전공 마스터</span><strong>+2개</strong><small>6학년 진급 시 추가</small></div><div><span>최대 보유</span><strong>7개</strong><small>3 + 2 + 2</small></div></div><p class="field-note">4학년 심화·복수전공의 해금 조건은 각 속성별 교육 과정에 따릅니다. 4학년 마스터 보너스와 6학년 전공 마스터 보너스를 모두 적용하면 최대 7개입니다.</p></article>
+          <div class="section-heading"><div><div class="eyebrow muted">PLAYER STATUS</div><h2>학생 스탯 안내</h2></div></div>
+          <article class="card detail-card"><p class="detail-lead">학생의 성장 방향에 따라 각 분야의 능력치를 관리합니다. 스탯은 학생 기록실에서 직접 수정할 수 있습니다.</p><div class="stat-guide-grid"><div><strong>마나</strong><p>마법 위력, 최대 마력량, 마력 제어력</p></div><div><strong>체력</strong><p>기본 생존력과 물리 전투 지속력</p></div><div><strong>재련</strong><p>무기 성능 강화</p></div><div><strong>연금</strong><p>포션 및 특수 시약 제작</p></div><div><strong>전술</strong><p>실전 전투 효율 및 전투 선택지</p></div><div><strong>리더십</strong><p>동료 지휘, 파티 지원 및 관계 영향</p></div><div><strong>마법역사학</strong><p>시험 가산점 및 특수 탐색</p></div><div><strong>성품</strong><p>별도 조건에 사용되는 숨겨진 성장 지표</p></div></div><p class="field-note">설정 문서에는 단일 스탯 최대 100점, 최종 총합 최대 500점으로 기재되어 있으나 일반 스탯 항목 수와 총합 기준은 추가 정리가 필요합니다. 이 버전에서는 총합을 자동 계산하지 않습니다.</p></article>
+        </section>
+
+
+        <section class="view" id="view-exams">
+          <div class="page-intro exam-page-intro"><div><div class="eyebrow muted">PROMOTION EXAMINATION</div><h1>승급 시험 및 성적</h1><p>1~6학년의 학년 수준에 맞춘 중간·기말 승급 시험에 응시하고 성적을 확인합니다.</p></div><div class="exam-grade-picker"><label for="examGradeSelect">출제 학년 선택</label><select id="examGradeSelect"><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option><option value="4">4학년</option><option value="5">5학년</option><option value="6">6학년</option></select><small>출제 범위만 변경하며 공식 학생 학적은 수정하지 않습니다.</small></div></div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p>시험 문항은 제공된 알케어스 학사 설정을 바탕으로 구성한 포털용 연습 문제입니다. 추후 공식 시험 범위와 문항을 직접 수정할 수 있습니다.</p></div>
+          <article class="card exam-overview-card">
+            <div class="exam-overview-top"><div><span class="mini-label">CURRENT ACADEMIC YEAR</span><h2 id="examCurrentYear">1학년 승급 시험</h2><p>중간 승급 시험 30% · 기말 승급 시험 50% · 평소 학교생활 20%</p></div><div class="exam-seal">EXAM<br><strong>ALKEARS</strong></div></div>
+            <div class="exam-weight-bars"><div><span>중간</span><i><b style="width:30%"></b></i><strong>30%</strong></div><div><span>기말</span><i><b style="width:50%"></b></i><strong>50%</strong></div><div><span>학교생활</span><i><b style="width:20%"></b></i><strong>20%</strong></div></div>
+            <div class="exam-total-line"><span>현재 연간 환산 점수</span><strong id="examWeightedScore">집계 대기</strong></div>
+            <p class="field-note">환산 점수는 중간 30% + 기말 50% + 학교생활 20%로 계산합니다. 원문 설정에 합격 커트라인은 명시되어 있지 않아 자동 합격·유급 판정은 하지 않습니다.</p>
+          </article>
+          <div class="section-heading"><div><div class="eyebrow muted">EXAM PAPERS</div><h2>시험지 선택</h2></div></div>
+          <div class="exam-card-grid">
+            <article class="card exam-choice-card"><div class="exam-paper-art midterm-art">Ⅰ</div><div><span class="mini-label">FIRST SEMESTER · 30%</span><h3>중간 승급 시험</h3><p>1학기 말에 시행하는 중간 평가입니다. 학사 제도와 기초 마법 교육 내용을 확인합니다.</p><div class="exam-card-status" id="midtermStatus">미응시</div><button class="primary-button" data-exam-start="midterm">중간 시험지 열기 →</button></div></article>
+            <article class="card exam-choice-card"><div class="exam-paper-art final-art">Ⅲ</div><div><span class="mini-label">THIRD SEMESTER · 50%</span><h3>기말 승급 시험</h3><p>3학기 말에 시행하는 기말 평가입니다. 전공 심화와 선택과목, 승급 체계를 확인합니다.</p><div class="exam-card-status" id="finalStatus">미응시</div><button class="primary-button" data-exam-start="final">기말 시험지 열기 →</button></div></article>
+          </div>
+          <section class="card exam-workspace hidden" id="examWorkspace">
+            <div class="exam-workspace-head"><div><span class="mini-label" id="examTypeLabel">PROMOTION EXAM</span><h2 id="examPaperTitle">중간 승급 시험지</h2><p id="examPaperDescription">문제를 읽고 가장 적절한 답을 선택하세요.</p></div><div class="exam-paper-meta"><strong id="examQuestionCount">10문항</strong><span>총 100점</span></div></div>
+            <form id="examForm"><div id="examQuestions" class="exam-question-list"></div><div class="exam-submit-row"><span class="field-note">문항당 10점 · 제출 후 정답과 해설을 확인할 수 있습니다.</span><button class="primary-button" type="submit">답안 제출 및 채점 →</button></div></form>
+          </section>
+          <section class="card exam-result-card hidden" id="examResultCard" aria-live="polite"></section>
+          <div class="section-heading"><div><div class="eyebrow muted">ANNUAL EVALUATION</div><h2>평소 학교생활 점수</h2></div></div>
+          <article class="card school-life-card"><div><h3>학교생활 평가 입력</h3><p>출석, 수업 참여, 과제 등 평소 학교생활 점수를 0~100점으로 기록합니다. 이 점수는 연간 환산 점수의 20%로 반영됩니다.</p></div><div class="school-life-input"><label class="field"><span>학교생활 점수</span><input type="number" id="schoolLifeScore" min="0" max="100" step="1" placeholder="미입력"></label><button class="subtle-button" id="saveSchoolLife" type="button">학교생활 점수 저장</button></div></article>
+          <div class="section-heading"><div><div class="eyebrow muted">GRADE HISTORY</div><h2>학년별 시험 기록</h2></div></div>
+          <div id="examHistory" class="exam-history-list"></div>
+        </section>
+
+        <section class="view" id="view-characters">
+          <div class="page-intro"><div class="eyebrow muted">CHARACTER ARCHIVE</div><h1>인물 사전</h1><p>알케어스 공식 학생과 교수진의 정보를 열람할 수 있습니다.</p></div>
+          <div class="archive-toolbar"><input id="characterSearch" placeholder="이름 또는 속성으로 검색" aria-label="인물 검색"><select id="characterCategoryFilter" aria-label="인물 분류"><option value="all">전체 인물</option><option value="student">학생</option><option value="faculty">교수진</option></select><select id="characterFilter" aria-label="속성 필터"><option value="all">전체 속성</option><option>불</option><option>물</option><option>바람</option><option>땅</option><option>나무</option><option>기타</option></select></div>
+          <div class="character-upload-guide"><strong>알케어스 공식 인물 명부 · 총 23명</strong><span>학생 13명과 교수진 10명. 인물 정보는 배포본에 고정되어 있으며 이용자는 이름·속성·성별·MBTI·애니어그램을 수정하거나 새 인물을 등록할 수 없습니다.</span></div>
+          <div id="characterGrid" class="character-grid"></div>
+          <div class="field-note archive-note">공식 인물 정보는 사이트 배포 데이터로 관리됩니다.</div>
+
+        </section>
+
+        <section class="view" id="view-records">
+          <div class="page-intro"><div class="eyebrow muted">PERSONAL RECORD</div><h1>학생 기록실</h1><p>성장 스탯과 개인 기록을 확인하고, 데이터를 백업하거나 복원할 수 있습니다.</p></div>
+          <div class="records-top"><article class="card records-summary"><span class="mini-label">STUDENT STATUS</span><h2 id="recordName">학생 미등록</h2><p id="recordMeta">학생 정보를 먼저 등록해주세요.</p><div class="summary-bottom"><span>전공 속성</span><strong id="recordMajor">미선택</strong></div></article><article class="card records-summary"><span class="mini-label">BATTLE RECORD</span><h2>전투 전적</h2><div class="battle-counts"><div><strong id="winCount">0</strong><span>승리</span></div><div><strong id="drawCount">0</strong><span>무승부</span></div><div><strong id="lossCount">0</strong><span>패배</span></div></div><p class="field-note" id="battleExpRecord">누적 전투 경험치: 0 EXP</p><p class="field-note">전투 시뮬레이터 결과가 자동 반영되며, 필요하면 전적을 직접 수정할 수 있습니다.</p><button class="text-button" id="editBattle">전적 수정하기 →</button></article></div>
+          <article class="card collection-record-strip"><div><span class="mini-label">EXPLORATION RECORD</span><h3>탐험 수집 현황</h3><p id="recordCollectionSummary">수집품 0 / 20 · 탐험 지역 0 / 5</p></div><button class="subtle-button" data-view="exploration">수집 도감 열기 →</button></article>
+          <article class="card collection-record-strip exam-record-strip"><div><span class="mini-label">ACADEMIC RECORD</span><h3>승급 시험 성적</h3><p id="recordExamSummaryText">중간·기말 시험 기록이 없습니다.</p></div><button class="subtle-button" data-view="exams">시험 성적 확인 →</button></article>
+          <article class="card form-card stats-card"><div class="card-heading"><div><span class="mini-label">GROWTH PARAMETERS</span><h2>성장 스탯</h2></div><span class="heading-symbol">✧</span></div><p class="field-note">각 항목은 0~100 범위에서 직접 수정할 수 있습니다. 성품은 별도 지표로 관리합니다.</p><div id="statFields" class="stat-fields"></div><div class="form-actions"><button class="primary-button" id="saveStats">스탯 저장 <span>→</span></button></div></article>
+          <div class="section-heading"><div><div class="eyebrow muted">DATA MANAGEMENT</div><h2>데이터 백업 및 복원</h2></div></div>
+          <article class="card detail-card backup-card"><div><h3>내 학생 기록을 안전하게 보관하세요.</h3><p>학생 정보, 스탯, 인물 사전, 전투 전적·전투 경험치, 탐험 및 수집 기록, 중간·기말 시험 성적을 JSON 파일로 저장하거나 기존 백업 파일을 불러올 수 있습니다.</p></div><div class="backup-actions"><button class="primary-button" id="exportData">JSON 백업 다운로드</button><label class="subtle-button file-button">백업 파일 가져오기<input type="file" id="importFile" accept=".json,application/json" hidden></label></div><div id="backupMessage" class="field-note" aria-live="polite"></div></article>
+          <article class="danger-zone"><div><strong>모든 포털 데이터 초기화</strong><p>이 브라우저에 저장된 학생 정보와 직접 등록한 인물 데이터가 삭제됩니다.</p></div><button class="danger-button" id="resetAll">전체 초기화</button></article>
+        </section>
+
+        <section class="view" id="view-battle">
+          <div class="page-intro"><div class="eyebrow muted">PRACTICE & COMBAT</div><h1>전투 시뮬레이터</h1><p>남녀 도트 캐릭터로 알케어스 학생 및 인물과 실시간 애니메이션 턴제 대련을 진행합니다.</p></div>
+          <div class="battle-setup-grid">
+            <article class="card form-card battle-setup-card">
+              <div class="card-heading"><div><span class="mini-label">01 / SELECT OPPONENT</span><h2>대련 상대 선택</h2></div><span class="heading-symbol">⚔</span></div>
+              <label class="field"><span>상대 학생 / 인물</span><select id="battleOpponent"><option value="student:duelist-a">교내 대련생 A</option></select></label>
+              <p class="field-note">기본 교내 대련생 또는 인물 사전에 직접 등록한 캐릭터를 상대로 선택할 수 있습니다. 몬스터 전투는 제외했습니다.</p>
+              <div class="battle-player-preview" id="battlePlayerPreview"></div>
+              <button class="primary-button" id="startBattle">대련 시작하기 <span>→</span></button>
+              <div id="battleSetupMessage" class="field-note" aria-live="polite"></div>
+            </article>
+            <article class="card battle-rule-card">
+              <span class="mini-label">BATTLE GUIDE</span><h2>전투 방법</h2>
+              <div class="battle-guide-list">
+                <div><b>일반 공격</b><p>체력과 재련 스탯을 반영한 물리 공격입니다.</p></div>
+                <div><b>속성 마법</b><p>마나를 소모해 강력한 마법 공격을 합니다. 마나가 부족하면 사용할 수 없습니다.</p></div>
+                <div><b>방어</b><p>다음에 받는 공격 피해를 줄입니다.</p></div>
+                <div><b>속성 상성</b><p>불 → 나무 → 땅 → 바람 → 물 → 불 순서로 유리한 상성이 적용됩니다.</p></div>
+              </div>
+              <p class="field-note">전투 피해량과 상성은 현재 버전의 게임 밸런스용 임시 규칙입니다. 세계관의 공식 설정으로 확정된 수치는 아닙니다.</p>
+            </article>
+          </div>
+          <div id="battleArena" class="battle-arena">
+            <div class="battle-arena-heading"><div><span class="mini-label">BATTLE FIELD</span><h2 id="battleArenaTitle">모의 대련장 · 전투 준비</h2><p id="battleArenaSubtitle" class="battle-arena-subtitle">상대를 선택하고 ‘대련 시작하기’를 누르면 전투가 시작됩니다.</p></div><span id="battleTurnLabel" class="battle-turn-pill">대련 준비</span></div>
+            <div class="battle-stage" id="battleStage">
+              <div class="battle-stage-sky"><span class="stage-star star-a">✦</span><span class="stage-star star-b">✧</span><span class="stage-stage-label">ALKEARS · DUEL ARENA</span><span class="battle-animation-status" id="battleAnimationStatus">대련 준비</span></div>
+              <div class="battle-sprite-lane">
+                <div class="battle-stage-side player-stage-side"><div class="stage-nameplate"><strong id="battleStagePlayerName">학생</strong><span id="battleStagePlayerElement">속성 미선택</span></div><div class="sprite-motion player-motion" id="battlePlayerMotion"><div class="sprite-shadow"></div><div class="pixel-sprite idle" id="battlePlayerSpriteArt"></div></div><small>PLAYER</small></div>
+                <div class="battle-stage-vs">VS</div>
+                <div class="battle-stage-side enemy-stage-side"><div class="stage-nameplate"><strong id="battleStageEnemyName">대련 상대</strong><span id="battleStageEnemyElement">속성 미선택</span></div><div class="sprite-motion enemy-motion" id="battleEnemyMotion"><div class="sprite-shadow"></div><div class="pixel-sprite idle enemy-sprite" id="battleEnemySpriteArt"></div></div><small>OPPONENT</small></div>
+              </div>
+              <div class="battle-stage-floor"></div><div class="battle-stage-dialogue" id="battleStageDialogue">대련 상대를 선택한 뒤 시작 버튼을 눌러주세요.</div>
+              <div class="battle-fx-layer" id="battleFxLayer"></div>
+            </div>
+            <div class="battle-units-grid">
+              <article class="card battle-unit player-unit"><div class="unit-top"><span class="mini-label">PLAYER</span><span id="battlePlayerElement" class="element-tag">속성 미선택</span></div><h3 id="battlePlayerName">학생</h3><div class="unit-resource"><div class="resource-label"><span>HP</span><strong id="battlePlayerHpText">100 / 100</strong></div><div class="resource-track hp-track"><i id="battlePlayerHpBar"></i></div></div><div class="unit-resource"><div class="resource-label"><span>MP</span><strong id="battlePlayerMpText">50 / 50</strong></div><div class="resource-track mp-track"><i id="battlePlayerMpBar"></i></div></div><p id="battlePlayerDetail" class="unit-detail">전투 준비</p></article>
+              <div class="battle-vs">VS</div>
+              <article class="card battle-unit enemy-unit"><div class="unit-top"><span class="mini-label">OPPONENT</span><span id="battleEnemyElement" class="element-tag">상대 속성</span></div><h3 id="battleEnemyName">상대</h3><div class="unit-resource"><div class="resource-label"><span>HP</span><strong id="battleEnemyHpText">100 / 100</strong></div><div class="resource-track hp-track"><i id="battleEnemyHpBar"></i></div></div><div class="unit-resource"><div class="resource-label"><span>전투 상태</span><strong id="battleEnemyStatus">대기</strong></div></div><p id="battleEnemyDetail" class="unit-detail">상대 정보</p></article>
+            </div>
+            <div class="card battle-controls-card"><div class="battle-controls-heading"><div><span class="mini-label">YOUR ACTION</span><h3>행동 선택</h3></div><span id="battleRound" class="field-note">ROUND 1</span></div><div class="battle-action-grid"><button class="battle-action" id="battleAttack"><b>⚔</b><strong>일반 공격</strong><small>마나 소모 없음</small></button><button class="battle-action magic-action" id="battleMagic"><b>✧</b><strong>속성 마법</strong><small>마나 15 소모</small></button><button class="battle-action" id="battleGuard"><b>▣</b><strong>방어</strong><small>다음 피해 감소</small></button><button class="battle-action retreat-action" id="battleDraw"><b>Ⅱ</b><strong>대련 종료</strong><small>무승부로 기록</small></button></div><div id="battleActionMessage" class="field-note" aria-live="polite"></div></div>
+            <article class="card battle-log-card"><div class="card-heading"><div><span class="mini-label">COMBAT LOG</span><h2>전투 기록</h2></div><span class="heading-symbol">▤</span></div><ol id="battleLog" class="battle-log"></ol></article>
+            <div id="battleResult" class="card battle-result hidden" aria-live="polite"></div>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow muted">RIVAL RECORDS</div><h2>상대별 누적 전적</h2></div></div>
+          <div id="opponentRecordGrid" class="opponent-record-grid"></div>
+          <div class="section-heading"><div><div class="eyebrow muted">RECENT MATCHES</div><h2>최근 대련 기록</h2></div></div>
+          <div id="battleHistory" class="battle-history-list"></div>
+        </section>
+
+        <section class="view" id="view-exploration">
+          <div class="page-intro"><div class="eyebrow muted">CAMPUS EXPLORATION</div><h1>탐험 및 수집</h1><p>알케어스 곳곳을 탐색해 숨겨진 마력의 잔향을 발견하고 학생의 능력치를 성장시키세요.</p></div>
+          <article class="card collection-overview"><div><span class="mini-label">COLLECTION ARCHIVE</span><h2>알케어스 탐험 도감</h2><p>학교 곳곳에 흩어진 수집품을 찾아 기록합니다. 수집품은 한 번만 획득할 수 있으며, 발견 즉시 관련 스탯에 반영됩니다.</p></div><div class="collection-total"><strong id="collectionCount">0 / 20</strong><span>수집 완료</span></div><div class="collection-progress-track"><i id="collectionProgressBar"></i></div><div class="collection-progress-caption"><span id="collectionPercent">0% 발견</span><span id="visitedAreaCount">0 / 5 지역 탐험</span></div></article>
+          <div class="section-heading"><div><div class="eyebrow muted">CAMPUS AREAS</div><h2>탐험 지역</h2></div><span class="updated-label">도트 지도를 선택해 탐색하세요.</span></div>
+          <div class="card rarity-chance-legend"><strong>수집품 탐색 확률</strong><div><span class="rarity-chip exploration-fail">탐색 실패 60%</span><span class="rarity-chip exploration-success">탐색 성공 40%</span></div><strong class="rarity-secondary-title">성공했을 때 수집품 등급</strong><div><span class="rarity-chip common">일반 60%</span><span class="rarity-chip uncommon">고급 25%</span><span class="rarity-chip rare">희귀 12%</span><span class="rarity-chip epic">특급 3%</span></div><small>먼저 성공/실패를 판정합니다. 성공한 경우에만 등급 확률을 적용하며, 해당 등급의 수집품을 모두 모으면 남은 등급의 확률을 다시 계산합니다.</small></div>
+          <div id="explorationAreas" class="exploration-area-grid"></div>
+          <article class="card exploration-panel" id="explorationPanel">
+            <div class="exploration-panel-heading"><div><span class="mini-label">SELECTED AREA</span><h2 id="selectedAreaName">중앙 정원</h2><p id="selectedAreaDescription">탐험할 장소를 선택하세요.</p></div><span id="selectedAreaProgress" class="area-count">0 / 4 발견</span></div>
+            <div class="exploration-panel-body"><div class="exploration-scene-image" id="explorationSceneImage" role="img" aria-label="선택한 탐험 지역 도트 배경"></div><div class="exploration-panel-copy"><strong>주변을 조사할 준비가 되었습니다.</strong><p id="explorationPanelHint">수색하기를 누르면 아직 발견하지 못한 수집품 중 하나를 찾습니다.</p><div class="exploration-rarity-chances" id="explorationRarityChances"></div><div class="exploration-panel-actions"><button class="primary-button" id="exploreSelectedArea" type="button">주변을 수색한다 →</button><span id="explorationRemaining" class="field-note">이 지역에서 4개를 더 발견할 수 있습니다.</span></div></div></div>
+            <div id="explorationResult" class="exploration-result" aria-live="polite"><span class="mini-label">EXPLORATION REPORT</span><strong>아직 탐색 결과가 없습니다.</strong><p>지역을 선택하고 수색을 시작해보세요.</p></div>
+          </article>
+          <div class="section-heading"><div><div class="eyebrow muted">DISCOVERED ITEMS</div><h2>발견한 수집품</h2></div></div>
+          <div id="collectionGallery" class="collection-gallery"></div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p><strong>수집 안내</strong> 수집품은 각 지역에서 정해진 목록 중 하나씩 발견됩니다. 한 번 획득한 수집품은 중복 지급되지 않으며, 브라우저 저장 데이터와 JSON 백업에 함께 기록됩니다.</p></div>
+        </section>
+
+        <section class="view" id="view-calendar">
+          <div class="page-intro"><div class="eyebrow muted">ACADEMIC CALENDAR</div><h1>학사 일정표</h1><p>수업·과제·실기·교내 대련·승급 시험과 방학까지 한 해의 학교생활을 확인합니다.</p></div>
+          <div class="calendar-toolbar card">
+            <div><span class="mini-label">ACADEMIC YEAR</span><h2 id="calendarYearTitle">1학년 학사 일정</h2><p>학년별 기본 학사 구조는 동일하게 적용됩니다.</p></div>
+            <label class="field calendar-grade-field"><span>열람할 학년</span><select id="calendarGradeSelect"><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option><option value="4">4학년</option><option value="5">5학년</option><option value="6">6학년</option></select></label>
+          </div>
+          <div class="calendar-stat-grid">
+            <article class="card calendar-stat"><span>학기 수</span><strong>3학기</strong><small>연간 운영</small></article>
+            <article class="card calendar-stat"><span>학기당 수업 기간</span><strong>60일</strong><small>각 학기 동일</small></article>
+            <article class="card calendar-stat"><span>학기 사이 방학</span><strong>20일</strong><small>2회 운영</small></article>
+            <article class="card calendar-stat"><span>연간 전체 일정</span><strong>220일</strong><small>수업 180일 + 방학 40일</small></article>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow muted">YEARLY TIMELINE</div><h2>연간 학사 흐름</h2></div></div>
+          <div id="academicCalendarTimeline" class="academic-calendar-timeline"></div>
+          <div class="section-heading calendar-events-heading"><div><div class="eyebrow muted">IMPORTANT DATES</div><h2>수업·대련·시험 및 교내 행사</h2></div><label class="field calendar-filter-field"><span>일정 분류</span><select id="calendarCategoryFilter"><option value="all">전체 일정</option><option value="class">수업·안내</option><option value="duel">교내 대련·모의전</option><option value="practical">실기 평가</option><option value="assignment">과제·발표</option><option value="exam">승급 시험</option><option value="festival">교내 행사</option><option value="break">방학</option></select></label></div>
+          <div id="academicCalendarEvents" class="academic-calendar-events"></div>
+          <div class="notice-strip"><span class="notice-icon">i</span><p><strong>일정 기준</strong> 3학기·학기당 60일·학기 사이 방학 20일, 중간 승급 시험 60일차, 기말 승급 시험 220일차는 공식 학사 설정을 따릅니다. 교내 대련·모의전·과제·실기·발표 등의 세부 날짜는 학교생활을 구성하기 위한 예시 편성 일정이며, 원문에 확정 날짜로 기재된 사항은 아닙니다.</p></div>
+        </section>
+
+        <section class="view" id="view-usernote">
+          <div class="page-intro"><div class="eyebrow muted">USER NOTE TOOLKIT</div><h1>유저노트 압축기</h1><p>현재 플레이 데이터를 자동 수집하고, 전투·탐험·시험 기록을 포함한 2,000자 이내 노트를 생성합니다.</p></div>
+          <div class="notice-strip note-tool-notice"><span class="notice-icon">i</span><p><strong>자동 수집 항목</strong> 学籍·専攻·ST·戦績(W/D/L)·対戦別 기록·최근 대련·探索 성공/실패·収集品·시험 점수·성적 환산·적성 결과를 브라우저 데이터에서 가져옵니다. 한자/漢語·日本語 한자어·English 약호를 사용해 글자 수를 줄입니다.</p></div>
+          <div class="note-data-summary" id="noteDataSummary">
+            <div><strong id="noteBattleSummary">전투 0전</strong><span>戦績</span></div>
+            <div><strong id="noteCollectionSummary">수집 0/20</strong><span>収集</span></div>
+            <div><strong id="noteExamSummary">시험 기록 0건</strong><span>試験</span></div>
+            <div><strong id="noteStatSummary">스탯 8종</strong><span>ST</span></div>
+          </div>
+          <div class="note-tool-grid">
+            <article class="card note-editor-card">
+              <div class="card-heading"><div><span class="mini-label">01 / OPTIONAL MEMO</span><h2>추가 메모</h2></div><span class="heading-symbol">▤</span></div>
+              <p class="field-note">캐릭터 관계나 사이트에 기록되지 않는 진행 상황만 추가하세요. 대련 전적·수집 결과·시험 성적은 자동으로 가져옵니다.</p>
+              <textarea id="noteSource" class="note-textarea" rows="10" placeholder="예: 현재 진행 중인 메인 사건, 캐릭터 관계 변화, AI가 반드시 기억해야 하는 추가 규칙..."></textarea>
+              <div class="note-editor-footer"><span id="noteSourceCount">0자</span><button class="subtle-button" id="noteClean" type="button">공백·줄바꿈 정리</button></div>
+            </article>
+            <article class="card note-editor-card">
+              <div class="card-heading"><div><span class="mini-label">02 / AUTO COLLECT</span><h2>기록 수집 및 압축 설정</h2></div><span class="heading-symbol">✂</span></div>
+              <label class="field"><span>최대 글자 수</span><select id="noteTargetLength"><option value="1000">1,000자 이내</option><option value="1500">1,500자 이내</option><option value="1800">1,800자 이내</option><option value="2000" selected>2,000자 이내 (권장)</option></select></label>
+              <div class="note-preserve-list"><strong>자동 수집되는 기록</strong><span>Player: 학년·학기·속성·과목·8종 스탯</span><span>Battle: 총 W/D/L, 상대별 전적, 최근 대련</span><span>Explore: 탐색 횟수·성공/실패·수집품·등급</span><span>Academic: 1~6학년 중간·기말·학교생활·환산</span><span>적성 검사 결과 및 추가 메모</span></div>
+              <button class="primary-button full" id="noteGenerateData" type="button">현재 플레이 기록 자동 수집 →</button>
+              <button class="subtle-button full note-prompt-button" id="noteCopyPrompt" type="button">漢字·日本語·English 압축 지시문 복사</button>
+              <p class="field-note">사이트가 현재 데이터를 약호로 정리해 2,000자 이내로 직접 생성합니다. 원본 메모를 의미 중심으로 더 줄이고 싶을 때는 AI 압축 지시문을 사용하세요.</p>
+              <div class="note-divider"></div>
+              <button class="subtle-button full" id="noteLoadSaved" type="button">저장된 압축 결과 불러오기</button>
+              <button class="text-button note-clear-button" id="noteClear" type="button">추가 메모 비우기</button>
+            </article>
+          </div>
+          <article class="card note-result-card">
+            <div class="card-heading"><div><span class="mini-label">03 / COMPACT SAVE NOTE</span><h2>압축 유저노트 결과</h2></div><span class="heading-symbol">✧</span></div>
+            <p class="field-note">자동 수집된 플레이 데이터를 복사해 AI 롤플레잉의 유저노트에 붙여넣으세요. 최대 2,000자입니다.</p>
+            <textarea id="noteResult" class="note-textarea note-result-textarea" rows="14" placeholder="[현재 플레이 기록 자동 수집] 버튼을 누르면 전투·탐험·시험·스탯 기록이 압축되어 표시됩니다."></textarea>
+            <div class="note-result-footer"><span id="noteResultCount">0 / 2,000자</span><div><button class="subtle-button" id="noteCopyResult" type="button">결과 복사</button><button class="primary-button" id="noteSaveResult" type="button">결과 저장</button></div></div>
+            <div id="noteToolStatus" class="field-note" aria-live="polite">결과는 브라우저에 저장되며 JSON 백업에도 포함됩니다.</div>
+          </article>
+        </section>
+      </div>
+      <footer class="main-footer"><span>ALKEARS · MAGIC ACADEMY</span><span>학생의 가능성을 기록합니다.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+localStorage.setItem('alkears_portal_v1', JSON.stringify({
+ profile:{name:'테스트 학생',age:'18',gender:'여성',year:'4',semester:'2',major:'불',specialization:'용암',elective1:'전술교련학',elective2:'연금술'},
+ stats:{마나:50,체력:45,재련:20,연금:33,전술:60,리더십:30,마법역사학:25,성품:80},
+ battle:{win:2,draw:1,loss:1,exp:55,history:[
+ {opponent:'데르할 프레하',opponentId:'p',result:'win',rounds:3,exp:20,date:'2026-12-01T00:00:00Z'},
+ {opponent:'귀네슈어 코헨',opponentId:'c',result:'loss',rounds:4,exp:2,date:'2026-12-02T00:00:00Z'},
+ {opponent:'데르할 프레하',opponentId:'p',result:'draw',rounds:5,exp:5,date:'2026-12-03T00:00:00Z'}]},
+ exploration:{collected:['garden-01','library-01'],visitedAreas:['garden','library'],attempts:[{success:true,area:'중앙 정원'},{success:false,area:'도서관 구관'},{success:true,area:'도서관 구관'}]},
+ academic:{years:{'1':{midterm:{score:80},final:{score:90},schoolLifeScore:85},'4':{midterm:{score:75},final:null,schoolLifeScore:90}}},
+ userNote:{source:'메인 스토리 진행: 교내 대련전 예선 참가 예정. 프레하와 협력 관계.',compressed:''},
+ aptitude:{major:'불',electives:['전술교련학','연금술']}
+}));
+</script>
+<script src="app.js"></script>
+<script>
+document.querySelector('[data-view="calendar"]').click();
+document.querySelector('[data-view="usernote"]').click();
+document.getElementById('noteGenerateData').click();
+document.body.dataset.testResult=document.getElementById('noteResult').value;
+document.body.dataset.calendarEvents=document.getElementById('academicCalendarEvents').children.length;
+document.body.dataset.noteCount=document.getElementById('noteResultCount').textContent;
+</script>
+</body>
+</html>

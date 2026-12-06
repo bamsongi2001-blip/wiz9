@@ -1,0 +1,672 @@
+:root{--ink:#182235;--muted:#7d8798;--line:#e7e9ef;--paper:#f6f7fa;--white:#fff;--navy:#17243b;--navy2:#243451;--gold:#bd9d69;--gold-pale:#f3ecdf;--blue-pale:#eaf0f7;--green:#47796b;--shadow:0 14px 36px rgba(26,39,61,.06);--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}.app-shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:var(--navy);color:#fff;padding:28px 18px 20px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:12px;color:white;text-decoration:none;padding:2px 12px 34px}.brand-mark{width:39px;height:39px;border:1px solid rgba(214,190,151,.8);color:#d7bd91;display:grid;place-items:center;font-family:'Gowun Batang',serif;font-size:25px;border-radius:12px 3px 12px 3px}.brand strong{display:block;font-size:15px;letter-spacing:2.4px}.brand small{display:block;color:#9ba8bc;font-size:9px;letter-spacing:2px;margin-top:3px}.sidebar-label,.mini-label,.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.65px}.sidebar-label{color:#75849b;padding:0 14px 12px}.main-nav{display:grid;gap:5px}.nav-item{border:0;background:transparent;color:#aeb9c9;text-align:left;padding:13px 14px;border-radius:9px;font-size:13px;transition:.2s}.nav-item:hover{background:rgba(255,255,255,.07);color:white}.nav-item.active{background:#2a3a56;color:#fff;box-shadow:inset 3px 0 #c7a976}.nav-icon{display:inline-block;width:27px;color:#d4bd96;font-size:17px;vertical-align:-1px}.sidebar-bottom{margin-top:auto}.help-card{padding:17px 16px;background:#22324e;border:1px solid rgba(255,255,255,.06);border-radius:12px}.help-symbol{color:#d7ba86;font-size:20px}.help-card strong{display:block;margin:8px 0 6px;font-size:13px}.help-card p{margin:0 0 12px;color:#a7b2c3;font-size:11px;line-height:1.7}.text-button{border:0;background:none;color:#9c8055;font-weight:700;font-size:12px;padding:0}.help-card .text-button{color:#d9bd8d}.sidebar-foot{font-size:9px;line-height:1.8;color:#77869d;letter-spacing:1px;padding:22px 12px 0}.sidebar-foot span{font-size:8px;letter-spacing:.7px}.main-area{margin-left:250px;min-height:100vh;display:flex;flex-direction:column}.topbar{height:68px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4.2%;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}.breadcrumb{display:flex;align-items:center;gap:12px;color:#a0a8b6;font-size:11px;letter-spacing:1px}.breadcrumb i{font-style:normal;color:#d0d4dc}.breadcrumb strong{color:#344158;font-size:12px;letter-spacing:0}.topbar-right{display:flex;align-items:center;gap:18px}.system-status{font-size:10px;color:#8490a0}.system-status b{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5aa38b;margin-right:6px;vertical-align:1px}.avatar-button{width:33px;height:33px;border-radius:50%;border:1px solid #e5ddcf;background:#f4eee4;color:#8a704d;font-size:10px;font-weight:700}.mobile-menu{display:none;border:0;background:none;font-size:20px;color:var(--ink)}.content-wrap{width:min(1180px,91%);margin:38px auto 60px;flex:1}.view{display:none;animation:fadeIn .28s ease}.view.active{display:block}@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.hero-panel{min-height:310px;position:relative;overflow:hidden;background:linear-gradient(105deg,#18263e 0%,#233651 62%,#31435d 100%);border-radius:20px;color:#fff;padding:42px 48px;display:flex;align-items:center;box-shadow:var(--shadow)}.hero-copy{position:relative;z-index:2}.eyebrow{color:#cdb386}.eyebrow span{display:inline-block;width:19px;height:1px;background:#cdb386;vertical-align:middle;margin-right:7px}.hero-panel h1{font-family:'Gowun Batang',serif;font-size:35px;line-height:1.45;letter-spacing:-1.5px;margin:15px 0 12px;font-weight:700}.hero-panel h1 em{color:#dfc59c;font-style:normal}.hero-panel p{font-size:12px;color:#b7c2d1;line-height:1.9;margin:0 0 23px}.primary-button{border:0;border-radius:7px;background:#b99a6b;color:#fff;padding:12px 18px;font-size:12px;font-weight:700;box-shadow:0 5px 12px rgba(103,77,40,.13);transition:.2s}.primary-button:hover{background:#a88759;transform:translateY(-1px)}.primary-button span{margin-left:16px}.hero-art{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:290px;height:260px;display:grid;place-items:center;color:#d3b783}.orbit{position:absolute;border:1px solid rgba(209,185,143,.35);border-radius:50%;transform:rotate(-25deg)}.orbit-one{width:270px;height:125px}.orbit-two{width:220px;height:220px;border-style:dashed;opacity:.65}.sigil{font-size:124px;font-family:'Gowun Batang',serif;opacity:.22}.sigil-small{position:absolute;top:34px;right:40px;font-size:28px}.hero-rune{position:absolute;font-family:'Gowun Batang',serif;font-size:100px;color:rgba(222,199,162,.75);text-shadow:0 0 36px rgba(212,185,135,.2)}.hero-caption{position:absolute;bottom:22px;right:-4px;text-align:right;font-size:8px;letter-spacing:2px;line-height:1.8;color:#93a1b6}.hero-caption strong{color:#d9c29c;font-size:10px}.hero-index{position:absolute;bottom:22px;left:48px;font-size:10px;letter-spacing:2px;color:#d7bf96}.hero-index span{color:#65758c;margin:0 5px}.section-heading{display:flex;align-items:end;justify-content:space-between;margin:34px 2px 15px}.section-heading h2{font-family:'Gowun Batang',serif;font-size:22px;margin:5px 0 0}.muted{color:#a18a68}.updated-label{font-size:10px;color:#9aa2af}.dashboard-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px}.card{background:var(--white);border:1px solid #eceef2;border-radius:var(--radius);box-shadow:var(--shadow)}.student-card,.quick-card{padding:21px}.card-topline{display:flex;align-items:center;justify-content:space-between}.mini-label{color:#a18a68;font-size:9px}.status-pill{font-size:9px;border-radius:20px;padding:4px 8px;background:#f0f1f4;color:#8d95a2}.status-pill.complete{background:#e9f3ef;color:#4a816d}.student-identity{display:flex;align-items:center;gap:12px;margin:22px 0 17px}.student-monogram{width:49px;height:49px;border-radius:15px 4px 15px 4px;background:#f1eadf;color:#95784e;display:grid;place-items:center;font-family:'Gowun Batang',serif;font-size:25px}.student-identity h3{font-size:15px;margin:0 0 5px}.student-identity p{color:#919aa8;font-size:10px;margin:0}.student-divider{height:1px;background:#edf0f3;margin-bottom:15px}.data-pair{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:10px}.data-pair span{color:#939baa}.data-pair strong{font-size:10px;color:#344158}.subtle-button{border:1px solid #e6e8ed;background:#fff;color:#667184;padding:10px 13px;border-radius:7px;font-size:11px;font-weight:600}.subtle-button:hover{background:#f8f9fb}.subtle-button.full{width:100%;margin-top:12px;text-align:left;display:flex;justify-content:space-between}.quick-card{min-height:210px;display:flex;flex-direction:column;align-items:flex-start}.quick-card h3{font-family:'Gowun Batang',serif;font-size:18px;margin:25px 0 9px}.quick-card p{font-size:11px;line-height:1.8;color:#8993a1;margin:0 0 20px}.quick-card .text-button{margin-top:auto}.line-icon{font-size:18px;color:#c2a575}.accent-card{background:#f8f5ef;border-color:#efe8dc}.shortcut-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.shortcut{position:relative;text-align:left;padding:17px 19px;border:1px solid #eceef2;display:grid;gap:6px;color:var(--ink)}.shortcut>span{font-size:20px;color:#b09265;margin-bottom:4px}.shortcut strong{font-size:12px}.shortcut small{font-size:10px;color:#939baa}.shortcut b{position:absolute;right:18px;top:22px;color:#b29a76;font-weight:400}.notice-strip{display:flex;align-items:flex-start;gap:12px;margin-top:25px;padding:13px 16px;border:1px solid #eee7db;background:#fbf9f5;border-radius:9px}.notice-icon{width:19px;height:19px;border-radius:50%;background:#e9dfce;color:#90784f;display:grid;place-items:center;font-family:serif;font-weight:bold;flex:none}.notice-strip p{margin:0;color:#828b98;font-size:10px;line-height:1.8}.notice-strip strong{color:#5c6572;margin-right:6px}.page-intro{margin:5px 2px 26px}.page-intro h1{font-family:'Gowun Batang',serif;font-size:31px;margin:8px 0 7px}.page-intro p{font-size:12px;color:#8993a2;margin:0}.form-layout{display:grid;gap:16px}.form-card{padding:25px 27px}.card-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.card-heading h2{font-family:'Gowun Batang',serif;font-size:20px;margin:5px 0 0}.heading-symbol{font-size:24px;color:#c4a77a}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.field{display:grid;gap:8px;color:#667184;font-size:11px;font-weight:600}.field>span b{color:#b66c5f}.field input,.field select,.field textarea,.archive-toolbar input,.archive-toolbar select{width:100%;border:1px solid #e4e7ed;border-radius:7px;background:#fff;padding:11px 12px;color:#344158;outline:none;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus,.archive-toolbar input:focus{border-color:#bca47e;box-shadow:0 0 0 3px rgba(188,164,126,.12)}.field input::placeholder,.field textarea::placeholder{color:#b8bec8}.full-field{grid-column:1/-1}.field-note{font-size:10px;color:#929baa;line-height:1.8;margin:14px 0 0}.inline-error{color:#b65e52;font-size:10px;margin-top:8px;min-height:12px}.form-actions{display:flex;align-items:center;gap:10px;justify-content:flex-start}.split-intro{display:flex;justify-content:space-between;align-items:end}.quiz-intro{padding:32px;display:flex;align-items:center;gap:28px;background:linear-gradient(110deg,#fff 0%,#faf8f4 100%)}.quiz-orb{width:118px;height:118px;border-radius:50%;flex:none;background:#efe8dc;color:#b2976c;display:grid;place-items:center;font-size:58px;box-shadow:inset 0 0 0 10px rgba(255,255,255,.55)}.quiz-intro h2{font-family:'Gowun Batang',serif;font-size:24px;margin:7px 0}.quiz-intro p{color:#858f9d;font-size:11px;line-height:1.8;max-width:600px}.quiz-meta{display:flex;gap:17px;color:#9a886c;font-size:10px;margin:16px 0 20px}.quiz-card{padding:30px;max-width:780px;margin:0 auto}.quiz-progress-head{display:flex;justify-content:space-between;color:#9a886c;font-size:10px}.progress-track{height:5px;border-radius:10px;background:#eef0f3;margin:12px 0 28px;overflow:hidden}.progress-fill{height:100%;background:#b99a6b;width:0;transition:width .25s}.quiz-card h2{font-family:'Gowun Batang',serif;font-size:23px;margin:0 0 21px}.quiz-options{display:grid;gap:9px}.quiz-option{display:flex;align-items:center;gap:12px;padding:14px 15px;border:1px solid #e8eaf0;border-radius:9px;color:#566174;background:white;text-align:left;font-size:12px;line-height:1.6}.quiz-option:hover{border-color:#c8b28e;background:#fcfaf6}.quiz-option.selected{border-color:#b79a6d;background:#f8f4ec;color:#604e35}.option-marker{width:21px;height:21px;border:1px solid #dfe2e8;border-radius:50%;display:grid;place-items:center;font-size:10px;color:#8b95a4;flex:none}.quiz-option.selected .option-marker{background:#b99a6b;color:white;border-color:#b99a6b}.quiz-controls{display:flex;justify-content:space-between;margin-top:23px}.quiz-controls .primary-button{min-width:130px}.quiz-result-card{padding:28px}.result-top{text-align:center;padding:15px 0 25px}.result-seal{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:#f3ecdf;color:#ae8e5e;font-size:33px;margin:0 auto 14px}.result-top h2{font-family:'Gowun Batang',serif;font-size:27px;margin:6px 0}.result-top p{font-size:11px;color:#8c96a4}.result-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.result-panel{padding:19px;background:#f8f9fb;border-radius:10px}.result-panel h3{font-size:12px;margin:0 0 13px}.result-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0;font-size:10px}.result-row strong{color:#6f5c3e}.result-track{height:5px;background:#e7eaf0;border-radius:10px;overflow:hidden;margin-top:5px}.result-track i{display:block;height:100%;background:#b99a6b}.result-actions{display:flex;justify-content:center;gap:10px;margin-top:22px}.hidden{display:none!important}.curriculum-hero{padding:26px 30px;background:linear-gradient(100deg,#1d2c44,#31445f);color:white;display:flex;justify-content:space-between;align-items:center}.curriculum-hero h2{font-family:'Gowun Batang',serif;font-size:23px;margin:9px 0}.curriculum-hero p{font-size:11px;color:#bcc7d5;margin:0}.year-stamp{font-family:'Gowun Batang',serif;font-size:60px;color:#d8c19b;line-height:1;text-align:center}.year-stamp small{display:block;font-family:'Noto Sans KR',sans-serif;font-size:9px;letter-spacing:3px;text-align:center;margin-top:8px}.info-grid{display:grid;gap:13px}.three-col{grid-template-columns:repeat(3,1fr);margin-top:14px}.two-col{grid-template-columns:repeat(2,1fr)}.info-tile{padding:18px 20px}.info-tile>span{font-size:10px;color:#b39870;letter-spacing:1px}.info-tile h3{font-family:'Gowun Batang',serif;font-size:16px;margin:8px 0}.info-tile p,.subject-card p{font-size:10px;line-height:1.7;color:#929baa;margin:0}.detail-card{padding:24px 27px}.detail-lead{font-size:11px;line-height:1.8;color:#788394;margin:0 0 20px}.weight-list{display:grid;gap:18px}.weight-row{display:grid;grid-template-columns:1fr 52px 1.2fr;align-items:center;gap:15px}.weight-row div:first-child strong{font-size:11px;display:block}.weight-row small{font-size:9px;color:#a0a8b4;display:block;margin-top:3px}.weight-value{font-family:'Gowun Batang',serif;font-size:19px;color:#9c8055;text-align:right}.weight-bar{height:6px;background:#eff1f4;border-radius:10px;overflow:hidden}.weight-bar i{height:100%;display:block;background:#bba177;border-radius:10px}.caution-note{background:#faf4ec;color:#98754a;font-size:10px;padding:11px 13px;border-radius:6px;margin-top:21px}.subject-card{display:flex;gap:16px;align-items:flex-start;padding:19px}.subject-icon{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:11px;font-size:20px}.subject-icon.fire{background:#f8eae5;color:#b66e5b}.subject-icon.metal{background:#ebedf0;color:#727f8f}.subject-icon.potion{background:#edf3ec;color:#6f9476}.subject-icon.tactics{background:#f2ece2;color:#9d8155}.subject-icon.history{background:#eaf0f7;color:#7089a6}.subject-card h3{font-family:'Gowun Batang',serif;font-size:16px;margin:7px 0}.special-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.special-item{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid #edf0f3;border-radius:8px}.special-item strong{font-size:11px}.special-item p{font-size:10px;color:#8d97a4;line-height:1.6;margin:4px 0 0}.element-dot{width:9px;height:9px;border-radius:50%;margin-top:4px;flex:none}.fire-dot{background:#d87c63}.water-dot{background:#6d9abb}.earth-dot{background:#a58a65}.wind-dot{background:#8ea8ab}.wood-dot{background:#719675}.skill-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.skill-summary>div{background:#f8f9fb;border-radius:8px;padding:14px}.skill-summary span,.skill-summary small{display:block;color:#8c96a4;font-size:9px}.skill-summary strong{display:block;font-family:'Gowun Batang',serif;font-size:22px;color:#8e744f;margin:5px 0}.stat-guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat-guide-grid>div{border:1px solid #edf0f3;padding:12px;border-radius:8px}.stat-guide-grid strong{font-size:11px}.stat-guide-grid p{font-size:9px;line-height:1.65;color:#929baa;margin:5px 0 0}.archive-toolbar{display:flex;gap:9px;margin-bottom:17px}.archive-toolbar input{max-width:340px}.archive-toolbar select{max-width:150px}.character-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.character-card{padding:18px;min-height:170px;position:relative}.character-card-head{display:flex;justify-content:space-between;gap:10px}.character-placeholder{width:43px;height:43px;border-radius:12px;background:#f1ece4;color:#a48a61;display:grid;place-items:center;font-size:20px}.character-card h3{font-family:'Gowun Batang',serif;font-size:17px;margin:13px 0 4px}.character-card p{font-size:10px;line-height:1.65;color:#8f99a6;margin:6px 0}.element-tag{font-size:9px;color:#90764e;background:#f5f0e7;border-radius:20px;padding:4px 8px;height:max-content}.character-actions{display:flex;gap:12px;margin-top:13px}.character-actions button{border:0;background:none;color:#9b8057;font-size:10px;padding:0}.empty-state{grid-column:1/-1;background:#fff;border:1px dashed #dfe3e9;border-radius:13px;text-align:center;padding:55px 20px}.empty-icon{font-size:35px;color:#c0a77e}.empty-state h3{font-family:'Gowun Batang',serif;margin:12px 0 6px}.empty-state p{color:#929baa;font-size:11px;margin:0 0 18px}.archive-note{margin-top:14px}.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px}.modal-backdrop{position:absolute;inset:0;background:rgba(15,25,42,.55);backdrop-filter:blur(3px)}.modal-panel{position:relative;z-index:1;width:min(520px,100%);background:white;border-radius:16px;padding:25px;box-shadow:0 20px 70px rgba(10,20,40,.2);display:grid;gap:16px}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h2{font-family:'Gowun Batang',serif;margin:5px 0 0}.icon-button{border:0;background:#f2f3f5;border-radius:50%;width:30px;height:30px;font-size:20px;color:#697486}.modal-actions{display:flex;justify-content:flex-end;gap:9px}.records-top{display:grid;grid-template-columns:1fr 1fr;gap:14px}.records-summary{padding:22px}.records-summary h2{font-family:'Gowun Batang',serif;font-size:22px;margin:12px 0 5px}.records-summary>p{font-size:10px;color:#8e98a6}.summary-bottom{display:flex;justify-content:space-between;border-top:1px solid #edf0f3;padding-top:13px;margin-top:18px;font-size:10px;color:#919baa}.summary-bottom strong{color:#6f5c3e}.battle-counts{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0}.battle-counts div{border-right:1px solid #edf0f3;text-align:center}.battle-counts div:last-child{border:0}.battle-counts strong{display:block;font-family:'Gowun Batang',serif;font-size:25px;color:#7b684b}.battle-counts span{font-size:9px;color:#939baa}.stats-card{margin-top:15px}.stat-fields{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.stat-field{display:grid;grid-template-columns:80px 1fr 40px;align-items:center;gap:9px}.stat-field label{font-size:10px;color:#6e7888}.stat-field input{width:100%;border:1px solid #e4e7ed;border-radius:6px;padding:8px;font-size:11px}.stat-field input:focus{outline:none;border-color:#bca47e}.stat-field output{font-size:10px;color:#a08358;text-align:right}.stats-card .form-actions{margin-top:20px}.backup-card{display:flex;justify-content:space-between;align-items:center;gap:20px}.backup-card h3{font-family:'Gowun Batang',serif;font-size:17px;margin:0 0 7px}.backup-card p{font-size:10px;line-height:1.7;color:#8e98a6;max-width:520px;margin:0}.backup-actions{display:flex;gap:8px;flex:none}.file-button{display:inline-flex;align-items:center;cursor:pointer}.danger-zone{display:flex;justify-content:space-between;align-items:center;padding:18px 4px;margin-top:20px;border-top:1px solid #e8ebef}.danger-zone strong{font-size:11px;color:#9b5e58}.danger-zone p{font-size:9px;color:#9aa2ae;margin:5px 0 0}.danger-button{border:1px solid #ead6d3;background:#fff;color:#a5645e;border-radius:7px;padding:9px 12px;font-size:10px}.main-footer{border-top:1px solid var(--line);padding:17px 4.5%;display:flex;justify-content:space-between;color:#a0a8b4;font-size:9px;letter-spacing:.7px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1d2b42;color:white;padding:11px 18px;border-radius:8px;font-size:11px;box-shadow:0 8px 25px rgba(10,20,40,.2);transition:.25s;z-index:100}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px){.sidebar{width:220px}.main-area{margin-left:220px}.dashboard-grid{grid-template-columns:1fr 1fr}.student-card{grid-column:1/-1}.character-grid{grid-template-columns:repeat(2,1fr)}.hero-art{right:4%;opacity:.8}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s;width:260px;box-shadow:15px 0 35px rgba(0,0,0,.12)}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.topbar{height:58px;padding:0 17px;justify-content:flex-start;gap:13px}.mobile-menu{display:block}.topbar-right{margin-left:auto}.system-status{display:none}.content-wrap{width:calc(100% - 30px);margin:23px auto 40px}.hero-panel{min-height:335px;padding:30px 25px;align-items:flex-start}.hero-panel h1{font-size:29px}.hero-panel p{font-size:10px}.hero-art{right:-90px;top:57%;opacity:.35;transform:translateY(-50%) scale(.85)}.hero-index{left:26px}.dashboard-grid{grid-template-columns:1fr}.student-card{grid-column:auto}.quick-card{min-height:175px}.shortcut-grid{grid-template-columns:1fr}.section-heading{margin-top:27px}.updated-label{font-size:9px;text-align:right;max-width:130px}.page-intro h1{font-size:27px}.form-card{padding:20px}.form-grid{grid-template-columns:1fr}.full-field{grid-column:auto}.quiz-intro{padding:22px;display:block}.quiz-orb{width:70px;height:70px;font-size:36px;margin-bottom:18px}.quiz-intro h2{font-size:21px}.quiz-meta{flex-wrap:wrap}.quiz-card{padding:20px}.quiz-card h2{font-size:19px}.result-columns{grid-template-columns:1fr}.curriculum-hero{padding:22px}.curriculum-hero h2{font-size:18px;max-width:250px}.curriculum-hero p{font-size:10px;max-width:240px}.year-stamp{font-size:46px}.three-col{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}.weight-row{grid-template-columns:1fr 43px;gap:9px}.weight-bar{grid-column:1/-1;grid-row:2}.special-grid{grid-template-columns:1fr}.skill-summary{grid-template-columns:repeat(2,1fr)}.stat-guide-grid{grid-template-columns:repeat(2,1fr)}.character-grid{grid-template-columns:1fr}.split-intro{align-items:flex-start;gap:12px;flex-direction:column}.archive-toolbar input{max-width:none;min-width:0;flex:1}.archive-toolbar select{max-width:125px}.records-top{grid-template-columns:1fr}.stat-fields{grid-template-columns:1fr}.backup-card{align-items:flex-start;flex-direction:column}.backup-actions{flex-wrap:wrap}.danger-zone{gap:12px}.main-footer{padding:15px;gap:8px;font-size:8px}.breadcrumb{font-size:9px;gap:7px}.avatar-button{width:30px;height:30px}}
+
+/* Battle simulator and campus exploration - v2 functional UI */
+.battle-setup-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;align-items:stretch}
+.battle-setup-card,.battle-rule-card{padding:24px}
+.battle-setup-card .field{margin-bottom:15px}
+.battle-player-preview{border:1px solid #eceef2;background:#f8f9fb;border-radius:8px;padding:12px 14px;color:#657184;font-size:11px;line-height:1.7;margin:12px 0}
+.battle-rule-card h2{font-family:'Gowun Batang',serif;font-size:21px;margin:8px 0 18px}
+.battle-guide-list{display:grid;gap:13px}
+.battle-guide-list>div{border-left:2px solid #c7ad82;padding:1px 0 1px 12px}
+.battle-guide-list b{font-size:12px;color:#344158}
+.battle-guide-list p{font-size:10px;line-height:1.7;color:#8a94a3;margin:4px 0 0}
+.battle-arena{margin-top:20px;display:grid;gap:15px;scroll-margin-top:85px}
+.battle-arena-heading{display:flex;justify-content:space-between;align-items:center;padding:3px 2px}
+.battle-arena-heading h2{font-family:'Gowun Batang',serif;font-size:22px;margin:5px 0}
+.battle-turn-pill,.area-count{border-radius:30px;background:#f2ecdf;color:#8d744f;padding:7px 12px;font-size:10px;font-weight:700}
+.battle-units-grid{display:grid;grid-template-columns:1fr 48px 1fr;gap:12px;align-items:center}
+.battle-unit{padding:22px;min-width:0}
+.battle-unit h3{font-family:'Gowun Batang',serif;font-size:21px;margin:15px 0}
+.unit-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.unit-resource{margin:15px 0}
+.resource-label{display:flex;justify-content:space-between;align-items:center;color:#8993a2;font-size:10px;margin-bottom:7px}
+.resource-label strong{color:#465269;font-size:10px}
+.resource-track,.area-progress-track,.collection-progress-track{height:8px;border-radius:20px;background:#edf0f3;overflow:hidden}
+.resource-track i,.area-progress-track i,.collection-progress-track i{display:block;height:100%;width:0;border-radius:20px;transition:width .25s ease}
+.hp-track i{background:#bf7b72}.mp-track i{background:#7898bb}
+.unit-detail{font-size:10px;color:#8993a2;line-height:1.7;margin:14px 0 0;overflow-wrap:anywhere}
+.battle-vs{text-align:center;font-family:'Gowun Batang',serif;color:#bd9d69;font-size:15px;font-weight:700;letter-spacing:1px}
+.battle-controls-card,.battle-log-card{padding:22px}
+.battle-controls-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.battle-controls-heading h3{font-family:'Gowun Batang',serif;font-size:19px;margin:5px 0}
+.battle-action-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.battle-action{border:1px solid #e7e9ef;background:#fff;border-radius:10px;padding:15px 10px;display:grid;gap:7px;text-align:center;color:#344158}
+.battle-action:hover:not(:disabled){border-color:#c6ad83;background:#fbf9f5}
+.battle-action b{font-size:19px;color:#a88c60}
+.battle-action strong{font-size:11px}
+.battle-action small{font-size:9px;color:#9aa2af}
+.battle-action:disabled{opacity:.45;cursor:not-allowed}
+.magic-action b{color:#7996b5}.retreat-action b{color:#a77972}
+.battle-log{padding-left:22px;margin:0;display:grid;gap:8px;max-height:220px;overflow:auto;color:#778293;font-size:11px;line-height:1.7}
+.battle-log li::marker{color:#b99a6b}
+.battle-result{padding:22px;background:#f7f4ed;border-color:#eee5d6}
+.battle-result h2{font-family:'Gowun Batang',serif;font-size:24px;margin:7px 0}
+.battle-result p{font-size:11px;color:#7c8795}
+.battle-result>strong{color:#9a7e53;font-size:13px}
+.battle-result .result-actions{margin-top:15px}
+.battle-history-list{display:grid;gap:9px}
+.battle-history-item{padding:13px 16px;display:grid;grid-template-columns:minmax(100px,1fr) 2fr auto;gap:12px;align-items:center}
+.battle-history-item strong{font-size:12px}
+.battle-history-item>span{font-size:10px;color:#929baa}
+.battle-result-tag{font-size:10px;padding:5px 9px;border-radius:20px;background:#edf1f5;color:#607086}
+.battle-result-tag.win{background:#eaf3ee;color:#4d826d}.battle-result-tag.loss{background:#f7ecea;color:#ad6d63}.battle-result-tag.draw{background:#f4f0e7;color:#9a8054}
+.collection-overview{padding:23px 25px;display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center}
+.collection-overview h2{font-family:'Gowun Batang',serif;font-size:21px;margin:7px 0}
+.collection-overview p{font-size:10px;line-height:1.8;color:#8993a2;margin:0;max-width:660px}
+.collection-total{text-align:right;display:grid;gap:4px}
+.collection-total strong{font-family:'Gowun Batang',serif;font-size:25px;color:#9c8055}
+.collection-total span{font-size:9px;color:#9aa2af}
+.collection-progress-track{grid-column:1/-1;height:9px}
+.collection-progress-track i{background:#9baf91}
+.collection-progress-caption{grid-column:1/-1;display:flex;justify-content:space-between;color:#8b95a3;font-size:9px}
+.exploration-area-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.exploration-area-card{padding:20px;display:flex;flex-direction:column;align-items:flex-start;min-height:225px}
+.exploration-area-top{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.exploration-area-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px 4px 13px 4px;background:#f2ecdf;color:#a68a5f;font-size:22px}
+.exploration-area-card h3{font-family:'Gowun Batang',serif;font-size:18px;margin:6px 0}
+.exploration-area-card p{font-size:10px;line-height:1.75;color:#8c96a4;margin:0 0 14px;min-height:35px}
+.exploration-area-card .area-progress-track{width:100%;margin-top:auto;margin-bottom:13px}
+.exploration-area-card .area-progress-track i{background:#b6a17e}
+.exploration-area-card .explore-button{width:100%;margin-top:0}
+.exploration-area-card .explore-button:disabled{background:#e9ecef;color:#8892a0;box-shadow:none;transform:none}
+.collection-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.collection-item-card{padding:16px;min-width:0}
+.collection-item-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f3ecdf;color:#ad9164;font-size:19px;margin-bottom:12px}
+.collection-item-card h3{font-family:'Gowun Batang',serif;font-size:15px;margin:6px 0}
+.collection-item-card p{font-size:10px;line-height:1.7;color:#8993a2;min-height:34px}
+.collection-item-card>b{font-size:10px;color:#67836f}
+.collection-record-strip{margin:16px 0;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.collection-record-strip h3{font-family:'Gowun Batang',serif;font-size:17px;margin:5px 0}
+.collection-record-strip p{font-size:10px;color:#8993a2;margin:0}
+@media(max-width:900px){.battle-setup-grid{grid-template-columns:1fr}.collection-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.battle-units-grid{grid-template-columns:1fr}.battle-vs{padding:1px}.battle-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.battle-history-item{grid-template-columns:1fr auto}.battle-history-item>span{grid-column:1/-1;grid-row:2}.exploration-area-grid{grid-template-columns:1fr}.collection-gallery{grid-template-columns:1fr 1fr}.collection-overview{padding:18px;gap:10px}.collection-total strong{font-size:21px}.collection-record-strip{align-items:flex-start;flex-direction:column}.battle-setup-card,.battle-rule-card,.battle-controls-card,.battle-log-card{padding:18px}}
+
+
+/* v2.2 - visible battle preparation and guided exploration panel */
+.battle-arena{display:grid!important}
+.battle-arena-subtitle{font-size:10px;line-height:1.7;color:#8993a2;margin:5px 0 0}
+.battle-action:disabled{opacity:.42;filter:grayscale(.25)}
+.exploration-area-card{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.exploration-area-card.selected{border-color:#c4aa80;box-shadow:0 8px 24px rgba(156,128,85,.12);transform:translateY(-2px)}
+.exploration-panel{margin-top:19px;padding:24px;display:grid;gap:18px;border-color:#e9e2d6;background:linear-gradient(115deg,#fff 0%,#fbf9f5 100%)}
+.exploration-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.exploration-panel-heading h2{font-family:'Gowun Batang',serif;font-size:22px;margin:7px 0 5px}
+.exploration-panel-heading p{font-size:10px;line-height:1.7;color:#8993a2;margin:0;max-width:620px}
+.exploration-panel-body{display:flex;align-items:center;gap:18px;padding:18px;background:#f5f1e9;border:1px solid #eee6d9;border-radius:11px}
+.exploration-scene-mark{width:76px;height:76px;flex:none;display:grid;place-items:center;border-radius:16px 5px 16px 5px;background:#e9dfce;color:#9b8055;font-size:38px}
+.exploration-panel-copy{min-width:0;flex:1}
+.exploration-panel-copy>strong{font-family:'Gowun Batang',serif;font-size:17px;color:#344158}
+.exploration-panel-copy>p{font-size:10px;line-height:1.7;color:#808b99;margin:6px 0 12px}
+.exploration-panel-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.exploration-panel-actions .field-note{margin:0}
+.exploration-result{display:grid;gap:6px;padding:15px 17px;border-left:3px solid #bea47b;background:#fff;border-radius:7px}
+.exploration-result strong{font-family:'Gowun Batang',serif;font-size:15px;color:#465269}
+.exploration-result p{font-size:10px;line-height:1.7;color:#8993a2;margin:0}
+@media(max-width:760px){.exploration-panel{padding:18px}.exploration-panel-body{align-items:flex-start;padding:13px;gap:12px}.exploration-scene-mark{width:54px;height:54px;font-size:27px}.exploration-panel-heading{align-items:flex-start}.exploration-panel-heading h2{font-size:19px}.exploration-panel-copy>strong{font-size:15px}.exploration-panel-actions{align-items:flex-start;flex-direction:column;gap:7px}}
+
+/* v3.0 — pixel-art battle, discovery odds, and promotion examinations */
+.main-nav .nav-item[data-view="exams"] .nav-icon{color:#e1c38f}
+.exam-overview-card{padding:24px 26px;background:linear-gradient(115deg,#17243b,#2c3f5b);color:#fff;border:0;overflow:hidden}
+.exam-overview-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.exam-overview-top h2{font:700 24px 'Gowun Batang',serif;margin:7px 0 6px;color:#f7f3eb}
+.exam-overview-top p{margin:0;color:#c2cad5;font-size:11px}
+.exam-seal{width:78px;height:78px;border:1px solid rgba(222,194,145,.6);border-radius:50%;display:grid;place-content:center;text-align:center;color:#dec291;font:700 12px 'Gowun Batang',serif;letter-spacing:1px;transform:rotate(8deg);flex:none}
+.exam-seal strong{font-size:8px;letter-spacing:.8px;margin-top:3px}
+.exam-weight-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 15px}
+.exam-weight-bars>div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px;color:#d1d8e1;font-size:10px}
+.exam-weight-bars i{height:7px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.exam-weight-bars i b{height:100%;display:block;background:#c9ad7c;border-radius:99px}
+.exam-weight-bars strong{color:#f1d7a9;font-size:11px}
+.exam-total-line{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.14);padding-top:14px;color:#c4ccda;font-size:11px}
+.exam-total-line strong{font:700 18px 'Gowun Batang',serif;color:#f4d7a7}
+.exam-overview-card .field-note{color:#9daabd;margin:10px 0 0;font-size:9px}
+.exam-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.exam-choice-card{padding:18px;display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center}
+.exam-paper-art{height:94px;display:grid;place-items:center;border-radius:8px 3px 8px 3px;background:linear-gradient(135deg,#f5eddf,#e9ddc8);border:1px solid #e4d7bf;color:#9b8055;font:700 39px 'Gowun Batang',serif;box-shadow:inset 0 0 0 5px rgba(255,255,255,.42)}
+.final-art{background:linear-gradient(135deg,#e6eaf0,#cbd5e2);color:#596b86;border-color:#d4dce7}
+.exam-choice-card h3{font:700 17px 'Gowun Batang',serif;margin:5px 0}
+.exam-choice-card p{font-size:10px;line-height:1.65;color:#8993a2;margin:0 0 8px}
+.exam-card-status{font-size:10px;color:#8c7958;margin-bottom:9px}
+.exam-choice-card .primary-button{padding:9px 12px;font-size:10px}
+.exam-workspace{padding:24px;margin-top:18px;background:#fffdf8;border-color:#e7dfd1}
+.exam-workspace-head{display:flex;justify-content:space-between;gap:15px;padding-bottom:17px;border-bottom:1px solid #eee8de}
+.exam-workspace-head h2{font:700 23px 'Gowun Batang',serif;margin:7px 0}
+.exam-workspace-head p{font-size:10px;color:#8791a0;margin:0}
+.exam-paper-meta{background:#f2ecdf;color:#8e7650;border-radius:8px;padding:10px 13px;display:grid;align-content:center;text-align:center;min-width:78px;font-size:10px}
+.exam-paper-meta strong{font:700 19px 'Gowun Batang',serif}
+.exam-question-list{display:grid;gap:13px;padding:18px 0}
+.exam-question{border:1px solid #ece7de;border-radius:10px;padding:15px 16px;min-width:0}
+.exam-question legend{padding:0 5px;font-size:12px;font-weight:700;line-height:1.6;color:#35435a}
+.exam-question legend span{display:inline-block;color:#a88a5d;letter-spacing:.6px;margin-right:6px}
+.exam-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+.exam-option{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid #eceef1;border-radius:8px;background:#fff;font-size:10px;color:#5f6b7e;cursor:pointer;transition:.15s}
+.exam-option:has(input:checked){border-color:#bda477;background:#faf6ef;color:#344158}
+.exam-option input{accent-color:#a98c61;margin:0}
+.exam-option>span:nth-child(2){width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#f1eee8;color:#9a8055;font-size:9px;font-weight:700;flex:none}
+.exam-submit-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #eee8de;padding-top:16px}
+.exam-submit-row .field-note{margin:0}
+.exam-result-card{margin-top:16px;padding:22px;background:#f6f8f8;border-color:#dfe7e4}
+.exam-result-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.exam-result-head h2{font:700 22px 'Gowun Batang',serif;margin:6px 0}
+.exam-score{font:700 32px 'Gowun Batang',serif;color:#527b6c}
+.exam-score small{font:400 11px 'Noto Sans KR',sans-serif;color:#8993a2}
+.exam-score-caption{font-size:11px;color:#788596}
+.exam-review-list{display:grid;gap:8px;margin-top:12px}
+.exam-review-item{padding:12px 14px;border-radius:8px;background:#fff;border-left:3px solid #c8a56f}
+.exam-review-item.correct{border-left-color:#6a9a80}
+.exam-review-item.incorrect{border-left-color:#c47c72}
+.exam-review-item strong{font-size:11px;color:#3d4a60}
+.exam-review-item p{font-size:10px;color:#697588;margin:6px 0 0}
+.exam-review-item small{display:block;font-size:9px;line-height:1.6;color:#919aa6;margin-top:5px}
+.school-life-card{padding:19px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.school-life-card h3{font:700 16px 'Gowun Batang',serif;margin:0 0 5px}
+.school-life-card p{max-width:620px;font-size:10px;line-height:1.7;color:#8993a2;margin:0}
+.school-life-input{display:flex;align-items:flex-end;gap:10px;flex:none}
+.school-life-input .field{width:125px}
+.school-life-input .subtle-button{white-space:nowrap}
+.exam-history-list{display:grid;gap:9px}
+.exam-history-row{padding:14px 16px;display:grid;grid-template-columns:.6fr 1fr 1fr 1.2fr auto;gap:12px;align-items:center;font-size:10px;color:#7f8998}
+.exam-history-row strong{color:#35435a;font-size:12px}
+.exam-history-row b{color:#92764d}
+
+/* Pixel-art exploration cards and drop rarity */
+.rarity-chance-legend{padding:13px 17px;margin:0 0 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rarity-chance-legend>strong{font-size:11px;color:#46536a}
+.rarity-chance-legend>div{display:flex;gap:6px;flex-wrap:wrap}
+.rarity-chance-legend small{flex-basis:100%;font-size:9px;color:#8b95a3;line-height:1.5}
+.rarity-chip{display:inline-flex;align-items:center;padding:4px 8px;border-radius:99px;font-size:9px;font-weight:700;white-space:nowrap}
+.rarity-chip.common{background:#edf0ec;color:#687b66}.rarity-chip.uncommon{background:#e9f1f7;color:#5d7f9e}.rarity-chip.rare{background:#eeeafa;color:#7768a7}.rarity-chip.epic{background:#f7eaf2;color:#a45c8e}
+.exploration-area-card{padding:12px;overflow:hidden}
+.exploration-area-art{height:126px;width:100%;background-size:cover;background-position:center;border-radius:10px;margin-bottom:13px;position:relative;image-rendering:pixelated;overflow:hidden}
+.exploration-area-art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(17,28,45,.48))}
+.exploration-area-art .area-count{position:absolute;right:9px;bottom:8px;z-index:1;color:#fff;background:rgba(20,31,49,.78);border-color:rgba(255,255,255,.2)}
+.area-drop-chance{font-size:9px;color:#8a7b63;margin:0 0 12px;padding:7px 8px;background:#f8f6f1;border-radius:6px}
+.exploration-scene-image{width:184px;height:124px;flex:none;border-radius:9px;background-size:cover;background-position:center;border:1px solid #e2d9c9;box-shadow:0 5px 15px rgba(30,42,58,.12);image-rendering:pixelated}
+.exploration-rarity-chances{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.collection-item-card{position:relative}
+.collection-item-card .rarity-chip{margin:4px 0 2px}
+.collection-item-icon.rarity-icon{border-radius:9px;width:42px;height:42px;font-size:20px}
+.collection-item-icon.uncommon{background:#e9f1f7;color:#5d7f9e}.collection-item-icon.rare{background:#eeeafa;color:#7768a7}.collection-item-icon.epic{background:#f7eaf2;color:#a45c8e}
+
+/* Animated 2D sprite combat stage */
+.battle-stage{position:relative;isolation:isolate;overflow:hidden;min-height:300px;margin:20px 0 16px;border:1px solid #d8d8dc;border-radius:16px;background:linear-gradient(180deg,rgba(28,41,63,.10),rgba(15,24,39,.20)),url('assets/scenes/arena.png') center/cover;box-shadow:0 14px 35px rgba(22,35,53,.12)}
+.battle-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,37,57,.22),transparent 45%,rgba(14,24,38,.16));z-index:-1}
+.battle-stage-sky{position:absolute;inset:0 0 auto;height:36px;background:rgba(20,32,51,.76);display:flex;justify-content:space-between;align-items:center;padding:0 16px;color:#ead8b9;z-index:3}
+.stage-stage-label{font-size:9px;letter-spacing:1.7px;font-weight:700}
+.battle-animation-status{font-size:9px;color:#e8e2d6}
+.stage-star{position:absolute;color:#f5dfb1;opacity:.8}.star-a{left:38%;top:11px}.star-b{right:36%;top:8px}
+.battle-sprite-lane{min-height:260px;display:grid;grid-template-columns:1fr 70px 1fr;align-items:end;padding:49px 7% 13px;position:relative;z-index:2}
+.battle-stage-side{display:flex;flex-direction:column;align-items:center;justify-content:end;position:relative;min-width:0}
+.stage-nameplate{display:grid;gap:2px;min-width:145px;text-align:center;padding:7px 12px;margin-bottom:2px;background:rgba(24,36,56,.88);border:1px solid rgba(220,198,159,.48);border-radius:8px;color:#fff;box-shadow:0 5px 12px rgba(0,0,0,.12)}
+.stage-nameplate strong{font:700 12px 'Gowun Batang',serif}.stage-nameplate span{font-size:9px;color:#d8c49e}
+.battle-stage-side>small{font-size:8px;letter-spacing:2px;font-weight:700;color:#f4eee2;text-shadow:0 2px 4px #263044}
+.sprite-motion{width:176px;height:166px;position:relative;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 100%;overflow:visible}
+.pixel-sprite{width:152px;height:152px;background-size:608px 608px;background-position:0 0;background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(0 5px 3px rgba(22,27,35,.25));position:relative;z-index:2}
+.pixel-sprite.idle{animation:sprite-idle 1.1s steps(4) infinite}
+.pixel-sprite.run{animation:sprite-run .55s steps(4) infinite}
+.pixel-sprite.attack{animation:sprite-attack .48s steps(4) forwards}
+.pixel-sprite.cast{animation:sprite-cast .72s steps(4) forwards}
+.pixel-sprite.guard{animation:sprite-idle .85s steps(4) infinite;filter:drop-shadow(0 0 9px rgba(138,190,229,.8))}
+.pixel-sprite.hit{animation:sprite-hit .35s steps(2) 2}
+.pixel-sprite.enemy-sprite{transform:scaleX(-1)}
+@keyframes sprite-idle{from{background-position:0 0}to{background-position:-608px 0}}
+@keyframes sprite-run{from{background-position:0 -152px}to{background-position:-608px -152px}}
+@keyframes sprite-attack{from{background-position:0 -304px}to{background-position:-608px -304px}}
+@keyframes sprite-cast{from{background-position:0 -456px}to{background-position:-608px -456px}}
+@keyframes sprite-hit{0%,100%{opacity:1;filter:brightness(1)}50%{opacity:.35;filter:brightness(2)}}
+.sprite-shadow{position:absolute;bottom:3px;width:80px;height:15px;border-radius:50%;background:rgba(18,26,38,.32);filter:blur(4px)}
+.sprite-motion.player-motion.lunge{animation:player-lunge .7s ease-in-out}.sprite-motion.enemy-motion.lunge{animation:enemy-lunge .7s ease-in-out}
+.sprite-motion.player-motion.recoil{animation:player-recoil .34s ease-in-out}.sprite-motion.enemy-motion.recoil{animation:enemy-recoil .34s ease-in-out}
+.sprite-motion.guarding:after{content:"";position:absolute;inset:14px 20px 4px;border:2px solid rgba(163,207,237,.8);border-radius:48% 48% 30% 30%;box-shadow:0 0 20px rgba(143,202,239,.45);z-index:1;animation:shield-pulse .5s ease-out}
+@keyframes player-lunge{50%{transform:translateX(42px) scale(1.06)}}@keyframes enemy-lunge{50%{transform:translateX(-42px) scale(1.06)}}
+@keyframes player-recoil{25%{transform:translateX(-17px)}70%{transform:translateX(6px)}}@keyframes enemy-recoil{25%{transform:translateX(17px)}70%{transform:translateX(-6px)}}
+@keyframes shield-pulse{0%{opacity:0;transform:scale(.7)}30%{opacity:1}100%{opacity:.2;transform:scale(1.12)}}
+.battle-stage-vs{align-self:center;margin-bottom:45px;color:#f5dfb4;font:700 22px 'Gowun Batang',serif;text-shadow:0 2px 9px rgba(19,28,43,.7)}
+.battle-stage-floor{position:absolute;left:0;right:0;bottom:0;height:33%;background:linear-gradient(0deg,rgba(31,43,54,.42),transparent);z-index:1;pointer-events:none}
+.battle-stage-dialogue{position:relative;z-index:4;margin:0 16px 13px;padding:10px 14px;border-radius:8px;background:rgba(20,31,49,.88);border:1px solid rgba(223,200,160,.32);color:#f6f0e6;font-size:10px;min-height:38px;line-height:1.6}
+.battle-fx-layer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.magic-projectile{position:absolute;top:56%;width:28px;height:28px;border-radius:50%;box-shadow:0 0 10px currentColor,0 0 24px currentColor;background:currentColor;opacity:.96}
+.magic-projectile:after{content:"";position:absolute;left:-15px;top:11px;width:58px;height:5px;border-radius:99px;background:linear-gradient(90deg,transparent,currentColor,transparent)}
+.magic-projectile.from-player{left:26%;animation:bolt-right .72s ease-in forwards}.magic-projectile.from-enemy{right:26%;animation:bolt-left .72s ease-in forwards}
+.magic-projectile.fire{color:#ff9c54}.magic-projectile.water{color:#79c9ef}.magic-projectile.wind{color:#a8e3d1}.magic-projectile.earth{color:#c9ad78}.magic-projectile.wood{color:#95d184}.magic-projectile.arcane{color:#c2a5ed}
+@keyframes bolt-right{from{transform:translate(0,0) scale(.5)}to{transform:translate(420px,-16px) scale(1.25)}}@keyframes bolt-left{from{transform:translate(0,0) scale(.5)}to{transform:translate(-420px,-16px) scale(1.25)}}
+.guard-flare{position:absolute;top:44%;width:76px;height:110px;border:3px solid rgba(151,204,235,.8);border-radius:50%;box-shadow:0 0 25px rgba(136,206,247,.65);animation:shield-pulse .6s ease-out}.guard-flare.on-player{left:20%}.guard-flare.on-enemy{right:20%}
+.damage-float{position:absolute;top:9px;left:50%;transform:translateX(-50%);font:700 22px 'Gowun Batang',serif;color:#ffdfb2;text-shadow:0 2px 4px #522f36;z-index:9;animation:damage-rise .9s ease-out forwards;pointer-events:none;white-space:nowrap}
+@keyframes damage-rise{from{opacity:0;transform:translate(-50%,12px) scale(.7)}25%{opacity:1}to{opacity:0;transform:translate(-50%,-35px) scale(1.15)}}
+
+@media(max-width:900px){.exam-history-row{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-history-row b{grid-column:1/-1}.battle-sprite-lane{padding-left:3%;padding-right:3%}}
+@media(max-width:760px){.exam-card-grid{grid-template-columns:1fr}.exam-overview-card{padding:19px}.exam-overview-top h2{font-size:20px}.exam-seal{width:62px;height:62px;font-size:10px}.exam-weight-bars{gap:8px}.exam-weight-bars>div{grid-template-columns:auto 1fr auto;gap:5px;font-size:9px}.exam-choice-card{grid-template-columns:60px 1fr;padding:14px}.exam-paper-art{height:82px}.exam-workspace{padding:15px}.exam-workspace-head h2{font-size:19px}.exam-option-grid{grid-template-columns:1fr}.exam-submit-row{align-items:flex-start;flex-direction:column}.school-life-card{align-items:stretch;flex-direction:column}.school-life-input{align-items:flex-end}.exam-history-row{grid-template-columns:1fr 1fr;gap:8px}.exploration-scene-image{width:110px;height:92px}.exploration-panel-body{align-items:flex-start}.battle-stage{min-height:292px}.battle-sprite-lane{min-height:236px;grid-template-columns:1fr 34px 1fr;padding:49px 1.5% 8px}.sprite-motion{width:136px;height:142px}.pixel-sprite{transform:scale(.88);transform-origin:bottom center}.pixel-sprite.enemy-sprite{transform:scaleX(-1) scale(.88)}.stage-nameplate{min-width:105px;padding:6px}.stage-nameplate strong{font-size:10px}.battle-stage-vs{font-size:16px;margin-bottom:40px}.battle-stage-dialogue{margin:0 8px 8px;font-size:9px}.magic-projectile.from-player{left:22%}.magic-projectile.from-enemy{right:22%}.battle-animation-status{font-size:8px}}
+.opponent-record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.opponent-record-card{padding:14px;display:grid;gap:5px}
+.opponent-record-card>strong{font:700 14px 'Gowun Batang',serif;color:#3b4960}
+.opponent-record-card>span{font-size:9px;color:#929baa}
+.opponent-record-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
+.opponent-record-scores>div{display:flex;gap:4px;align-items:baseline;justify-content:center;padding:7px 5px;border-radius:6px;background:#f4f5f5}
+.opponent-record-scores b{font-size:15px;color:#506078}.opponent-record-scores small{font-size:9px;color:#8b95a2}
+.opponent-record-scores .win b{color:#4e8a70}.opponent-record-scores .loss b{color:#b87870}.opponent-record-scores .draw b{color:#a88b5d}
+@media(max-width:900px){.opponent-record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.opponent-record-grid{grid-template-columns:1fr}}
+
+/* Character archive: student/faculty sections and portraits (v3.1) */
+.character-upload-guide{display:flex;flex-direction:column;gap:5px;padding:13px 16px;margin:-3px 0 20px;background:#f5f1e9;border:1px solid #ebe2d3;border-radius:10px;color:#78694f;font-size:10px;line-height:1.7}.character-upload-guide strong{font-size:11px;color:#6e5736}.character-upload-guide code{font-family:ui-monospace,monospace;background:#fff;border:1px solid #e8dfd0;border-radius:4px;padding:2px 5px;color:#806848}.character-grid{display:grid;grid-template-columns:1fr;gap:25px}.character-section{min-width:0}.character-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--line)}.character-section-heading h2{font-family:'Gowun Batang',serif;font-size:19px;margin:4px 0 0}.character-section-count{font-size:10px;color:#9a805a;background:#f4efe6;border-radius:30px;padding:5px 10px}.character-section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.character-card{min-width:0}.character-card-head{align-items:flex-start}.character-portrait,.character-placeholder{width:76px;height:94px;flex:none;object-fit:cover;border-radius:10px;border:1px solid #e9e2d7;background:#f1ece4}.character-placeholder{display:grid;place-items:center;font-size:25px;color:#a48a61}.character-card-tags{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.category-tag{font-size:9px;font-weight:700;color:#657994;background:#edf1f6;border:1px solid #e2e8ef;border-radius:20px;padding:4px 8px;white-space:nowrap}.character-image-preview-wrap{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #e7e9ef;border-radius:9px;background:#fafbfc;color:#8892a0;font-size:10px}.character-image-preview-wrap img{width:65px;height:80px;object-fit:cover;border-radius:7px;border:1px solid #e5e7eb}.character-image-preview-wrap.hidden{display:none}.modal-panel{max-height:90vh;overflow-y:auto}
+@media(max-width:1100px){.character-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.character-section-grid{grid-template-columns:1fr}.character-portrait,.character-placeholder{width:68px;height:84px}.character-upload-guide{font-size:9px}.archive-toolbar{flex-wrap:wrap}.archive-toolbar input{flex-basis:100%;max-width:none}.archive-toolbar select{flex:1;max-width:none}}
+
+
+/* v3.3 — enlarged read-only official student dossier */
+.profile-page-intro{margin-bottom:22px}
+.profile-hero-card{position:relative;overflow:hidden;padding:27px 32px 30px;border-radius:18px;background:radial-gradient(circle at 78% 22%,rgba(178,158,126,.2),transparent 28%),linear-gradient(116deg,#17243b 0%,#263a58 62%,#354968 100%);color:#fff;box-shadow:0 18px 40px rgba(24,36,58,.13)}
+.profile-hero-card:after{content:"";position:absolute;width:360px;height:360px;right:-130px;bottom:-235px;border:1px solid rgba(222,201,164,.18);border-radius:50%;box-shadow:0 0 0 24px rgba(222,201,164,.035),0 0 0 50px rgba(222,201,164,.025);pointer-events:none}
+.profile-hero-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#b9c4d3}
+.profile-readonly-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid rgba(220,199,163,.34);border-radius:999px;color:#e3cfaa;font-size:10px;white-space:nowrap}
+.profile-hero-main{position:relative;z-index:1;display:grid;grid-template-columns:176px minmax(0,1fr) 110px;align-items:center;gap:29px;margin-top:23px}
+.profile-portrait-frame{width:176px;height:176px;border:1px solid rgba(224,205,171,.4);border-radius:18px 5px 18px 5px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.035));display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 6px rgba(255,255,255,.035)}
+.profile-portrait{width:100%;height:100%;background-repeat:no-repeat;background-size:400% 400%;background-position:0 0;image-rendering:pixelated;filter:drop-shadow(0 8px 10px rgba(0,0,0,.24))}
+.profile-portrait.male{background-image:url('assets/sprites/male-mage.png')}
+.profile-portrait.female{background-image:url('assets/sprites/female-mage.png')}
+.profile-hero-copy{min-width:0}
+.profile-status-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#d9c49d;font-size:11px;font-weight:700;letter-spacing:.3px}
+.profile-status-line span+span:before{content:"·";margin-right:8px;color:#8492a7}
+.profile-hero-copy h2{font:700 clamp(30px,4vw,42px) 'Gowun Batang',serif;line-height:1.22;letter-spacing:-.7px;color:#fff;margin:12px 0 8px;overflow-wrap:anywhere}
+.profile-hero-copy p{color:#c1ccda;font-size:13px;line-height:1.7;margin:0}
+.profile-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.profile-pills span{display:inline-flex;align-items:center;min-height:31px;padding:6px 12px;border-radius:999px;background:rgba(235,226,208,.12);border:1px solid rgba(231,216,187,.18);color:#f1dfbd;font-size:11px}
+.profile-crest{display:grid;justify-items:center;gap:7px;color:#d9c49d;opacity:.82;text-align:center}
+.profile-crest>span{width:68px;height:68px;border:1px solid rgba(222,201,164,.48);border-radius:50%;display:grid;place-items:center;font-size:39px}
+.profile-crest strong{font:700 12px 'Gowun Batang',serif;letter-spacing:1.8px}
+.profile-crest small{font-size:8px;line-height:1.5;letter-spacing:1.4px;color:#aebbd0}
+.profile-overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:18px}
+.profile-detail-card{padding:24px 26px;min-width:0}
+.profile-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.profile-section-heading>div{display:grid;gap:5px}
+.profile-section-heading h2{font:700 21px 'Gowun Batang',serif;margin:0;color:#2d3a50}
+.profile-section-heading>span{font-size:24px;color:#b89c6e}
+.profile-fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.profile-fact{min-height:75px;padding:14px 15px;border:1px solid #edf0f3;border-radius:10px;background:linear-gradient(135deg,#fff,#fafbfc);display:grid;align-content:center;gap:7px;min-width:0}
+.profile-fact span{font-size:10px;color:#8b95a3}
+.profile-fact strong{font:700 16px 'Gowun Batang',serif;color:#34435b;overflow-wrap:anywhere}
+.profile-major-panel{padding:18px 19px;border:1px solid #ebe3d5;border-radius:11px;background:linear-gradient(115deg,#faf7f0,#f4f0e8);display:grid;gap:7px}
+.profile-major-panel span{font-size:10px;color:#927b58}
+.profile-major-panel strong{font:700 25px 'Gowun Batang',serif;color:#5f543f}
+.profile-major-panel p{font-size:11px;color:#8b877d;margin:0}
+.profile-elective-heading{margin:17px 0 9px;font-size:11px;font-weight:700;color:#647084}
+.profile-elective-list{display:grid;gap:8px}
+.profile-elective-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #edf0f3;border-radius:9px;background:#fff}
+.profile-elective-item span{font-size:10px;color:#929baa}
+.profile-elective-item strong{font-size:12px;color:#38465c}
+.profile-stats-card{padding:24px 26px;margin-top:17px}
+.profile-stat-caption{font-size:10px;color:#929baa}
+.profile-stat-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px}
+.profile-stat-item{min-width:0;padding:13px 14px;border:1px solid #edf0f3;border-radius:9px;background:#fcfcfd}
+.profile-stat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.profile-stat-head strong{font-size:11px;color:#536176}
+.profile-stat-head span{font-size:10px;color:#9b8157;font-weight:700;white-space:nowrap}
+.profile-stat-track{height:7px;border-radius:99px;overflow:hidden;background:#edf0f3}
+.profile-stat-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9dabb9,#c1a477)}
+.profile-stat-note{font-size:10px;line-height:1.7;color:#929baa;margin:16px 0 0}
+.profile-readonly-note{margin-top:17px}
+.profile-readonly-note p{font-size:11px;line-height:1.7}
+@media(max-width:1050px){.profile-hero-main{grid-template-columns:150px minmax(0,1fr) 85px;gap:20px}.profile-portrait-frame{width:150px;height:150px}.profile-stat-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.profile-hero-card{padding:20px}.profile-hero-main{grid-template-columns:100px minmax(0,1fr);gap:15px;margin-top:18px}.profile-portrait-frame{width:100px;height:112px}.profile-crest{display:none}.profile-hero-copy h2{font-size:26px;margin:8px 0 5px}.profile-hero-copy p{font-size:10px}.profile-status-line{font-size:9px;gap:5px}.profile-pills{gap:5px;margin-top:10px}.profile-pills span{font-size:9px;min-height:26px;padding:5px 8px}.profile-overview-grid{grid-template-columns:1fr;gap:12px}.profile-detail-card,.profile-stats-card{padding:19px}.profile-section-heading h2{font-size:18px}.profile-fact{min-height:67px;padding:11px}.profile-fact strong{font-size:14px}.profile-stat-overview{grid-template-columns:1fr 1fr;gap:9px}.profile-stat-item{padding:11px}.profile-stat-head{align-items:flex-start;flex-direction:column;gap:4px}.profile-stat-head span{font-size:9px}.profile-stat-caption{font-size:8px;text-align:right}}
+
+
+/* v3.4 — larger, recognizable portraits in the character archive */
+.character-section-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+.character-card{
+  display:grid;
+  grid-template-columns:minmax(176px, 39%) minmax(0,1fr);
+  align-items:stretch;
+  gap:19px;
+  min-height:276px;
+  padding:18px;
+}
+.character-portrait-column{
+  min-width:0;
+  min-height:238px;
+  overflow:hidden;
+  border:1px solid #e9e2d7;
+  border-radius:12px;
+  background:linear-gradient(145deg,#f7f4ef,#ece8e0);
+}
+.character-portrait-column .character-portrait,
+.character-portrait-column .character-placeholder{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:238px;
+  object-fit:cover;
+  object-position:center 18%;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.character-portrait-column .character-placeholder{
+  display:grid;
+  place-items:center;
+  font-size:48px;
+  color:#a48a61;
+}
+.character-card-info{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+  padding:3px 0 2px;
+}
+.character-card-tags{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:13px;
+}
+.character-card .category-tag,
+.character-card .element-tag{
+  font-size:10px;
+  line-height:1.4;
+  padding:5px 9px;
+}
+.character-card h3{
+  font-size:25px;
+  line-height:1.35;
+  margin:1px 0 8px;
+  overflow-wrap:anywhere;
+}
+.character-card .character-role{
+  font-size:11px;
+  line-height:1.5;
+  color:#9a805a;
+  letter-spacing:.9px;
+}
+.character-card p{
+  font-size:12px;
+  line-height:1.8;
+  color:#798597;
+  margin:10px 0 12px;
+  overflow-wrap:anywhere;
+}
+.character-card .character-actions{
+  margin-top:auto;
+  padding-top:10px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.character-card .character-actions button,
+.character-card .character-actions .field-note{
+  font-size:11px;
+}
+@media(max-width:1100px){
+  .character-section-grid{grid-template-columns:1fr;}
+  .character-card{grid-template-columns:190px minmax(0,1fr);min-height:252px;}
+  .character-portrait-column,.character-portrait-column .character-portrait,.character-portrait-column .character-placeholder{min-height:216px;}
+}
+@media(max-width:600px){
+  .character-section-grid{grid-template-columns:1fr;gap:13px;}
+  .character-card{grid-template-columns:122px minmax(0,1fr);gap:13px;min-height:190px;padding:12px;}
+  .character-portrait-column,.character-portrait-column .character-portrait,.character-portrait-column .character-placeholder{min-height:174px;}
+  .character-card-tags{gap:5px;margin-bottom:8px;}
+  .character-card .category-tag,.character-card .element-tag{font-size:9px;padding:4px 7px;}
+  .character-card h3{font-size:19px;margin-bottom:5px;}
+  .character-card .character-role{font-size:9px;}
+  .character-card p{font-size:10px;line-height:1.55;margin:7px 0;}
+  .character-card .character-actions{gap:9px;padding-top:6px;}
+}
+
+
+/* v3.5: Official character archive — fixed metadata and genuinely large portraits */
+#view-characters .page-intro { margin-bottom: 22px; }
+#view-characters .character-upload-guide { font-size: 13px; padding: 16px 20px; }
+#view-characters .character-upload-guide strong { font-size: 14px; }
+#view-characters .character-section-grid { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 22px !important; }
+#view-characters .character-card { display: grid !important; grid-template-columns: minmax(310px, 36%) minmax(0,1fr) !important; gap: 30px !important; min-height: 465px !important; padding: 24px !important; overflow: hidden; }
+#view-characters .character-portrait-column { width: 100% !important; height: 420px !important; min-height: 420px !important; border-radius: 15px !important; overflow: hidden; background: #f2eee8 !important; }
+#view-characters .character-portrait-column .character-portrait,
+#view-characters .character-portrait-column .character-placeholder { display: block !important; width: 100% !important; height: 420px !important; min-height: 420px !important; object-fit: contain !important; object-position: center center !important; border: 0 !important; border-radius: 0 !important; }
+#view-characters .character-portrait-column .character-placeholder { display: grid !important; place-items: center !important; font-size: 76px !important; }
+#view-characters .character-card-info { justify-content: center; padding: 20px 14px !important; }
+#view-characters .character-type-tag { font-size: 13px !important; padding: 7px 13px !important; margin-bottom: 12px; }
+#view-characters .character-card h3 { font-family: 'Gowun Batang',serif; font-size: clamp(30px,3.1vw,40px) !important; line-height: 1.35 !important; margin: 0 0 25px !important; color: #17243b; }
+#view-characters .character-facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 24px; width: 100%; margin: 0; border-top: 1px solid #e8e5df; }
+#view-characters .character-fact-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; border-bottom: 1px solid #ece9e3; }
+#view-characters .character-fact-row dt { color: #8c94a1; font-size: 14px; font-weight: 600; }
+#view-characters .character-fact-row dd { margin: 0; text-align: right; color: #263650; font-size: 18px; font-weight: 700; }
+#view-characters .character-card .character-actions,
+#view-characters #addCharacter, #view-characters #characterModal { display: none !important; }
+.exam-page-intro { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; }
+.exam-grade-picker { display:grid; grid-template-columns:1fr; gap:6px; min-width:190px; padding:14px 16px; background:#fff; border:1px solid #e8e3da; border-radius:12px; box-shadow:var(--shadow); }
+.exam-grade-picker label { font-size:11px; font-weight:700; color:#8c744f; }
+.exam-grade-picker select { min-width:160px; border:1px solid #e2e6ec; border-radius:7px; padding:10px 12px; background:#fff; color:#263650; font-weight:700; }
+.exam-grade-picker small { max-width:270px; color:#929baa; font-size:10px; line-height:1.55; }
+.rarity-chip.exploration-fail { background:#f8e9e7; color:#a4514b; }
+.rarity-chip.exploration-success { background:#e8f2eb; color:#4e8266; }
+.rarity-secondary-title { display:block; margin:12px 0 7px; font-size:11px; color:#7c8491; }
+.rarity-explain { display:inline-flex; align-items:center; margin:0 5px 0 2px; color:#8b93a0; font-size:10px; font-weight:700; }
+@media (max-width: 950px) {
+  #view-characters .character-card { grid-template-columns: minmax(250px,40%) minmax(0,1fr) !important; min-height:390px !important; gap:22px !important; }
+  #view-characters .character-portrait-column,
+  #view-characters .character-portrait-column .character-portrait,
+  #view-characters .character-portrait-column .character-placeholder { height:350px !important; min-height:350px !important; }
+  #view-characters .character-facts { grid-template-columns:1fr; }
+  #view-characters .character-fact-row { min-height:48px; }
+}
+@media (max-width: 620px) {
+  #view-characters .character-card { grid-template-columns:1fr !important; gap:14px !important; padding:14px !important; min-height:0 !important; }
+  #view-characters .character-portrait-column,
+  #view-characters .character-portrait-column .character-portrait,
+  #view-characters .character-portrait-column .character-placeholder { height:min(112vw,440px) !important; min-height:min(112vw,440px) !important; }
+  #view-characters .character-card-info { padding:8px 5px 12px !important; }
+  #view-characters .character-card h3 { font-size:30px !important; margin-bottom:14px !important; }
+  #view-characters .character-facts { grid-template-columns:1fr 1fr; gap:0 14px; }
+  #view-characters .character-fact-row { min-height:50px; }
+  #view-characters .character-fact-row dt { font-size:12px; }
+  #view-characters .character-fact-row dd { font-size:14px; }
+  .exam-page-intro { display:grid; align-items:start; }
+  .exam-grade-picker { width:100%; }
+}
+
+
+/* v3.6: Oversized official portraits — portrait-first archive cards */
+#view-characters .character-section-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 28px !important;
+}
+#view-characters .character-card {
+  display: grid !important;
+  grid-template-columns: minmax(430px, 45%) minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 36px !important;
+  min-height: 570px !important;
+  padding: 28px !important;
+  overflow: hidden !important;
+}
+#view-characters .character-portrait-column {
+  width: 100% !important;
+  height: 520px !important;
+  min-height: 520px !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  background: #f0eee9 !important;
+  display: grid !important;
+  place-items: center !important;
+}
+#view-characters .character-portrait-column .character-portrait,
+#view-characters .character-portrait-column .character-placeholder {
+  display: block !important;
+  width: 100% !important;
+  height: 520px !important;
+  min-height: 520px !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+#view-characters .character-card-info {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 28px 24px !important;
+  min-width: 0 !important;
+}
+#view-characters .character-card h3 {
+  font-family: 'Gowun Batang', serif !important;
+  font-size: clamp(36px, 3.4vw, 48px) !important;
+  line-height: 1.3 !important;
+  margin: 0 0 34px !important;
+  color: #17243b !important;
+}
+#view-characters .character-facts {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 30px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  border-top: 1px solid #e8e5df !important;
+}
+#view-characters .character-fact-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  min-height: 78px !important;
+  border-bottom: 1px solid #ece9e3 !important;
+}
+#view-characters .character-fact-row dt {
+  color: #858e9c !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+#view-characters .character-fact-row dd {
+  margin: 0 !important;
+  text-align: right !important;
+  color: #263650 !important;
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  overflow-wrap: anywhere !important;
+}
+#view-characters .character-card .character-actions,
+#view-characters #addCharacter,
+#view-characters #characterModal { display: none !important; }
+@media (max-width: 1050px) {
+  #view-characters .character-card {
+    grid-template-columns: minmax(330px, 42%) minmax(0, 1fr) !important;
+    gap: 24px !important;
+    min-height: 480px !important;
+    padding: 22px !important;
+  }
+  #view-characters .character-portrait-column,
+  #view-characters .character-portrait-column .character-portrait,
+  #view-characters .character-portrait-column .character-placeholder {
+    height: 440px !important;
+    min-height: 440px !important;
+  }
+  #view-characters .character-facts { grid-template-columns: 1fr !important; }
+  #view-characters .character-fact-row { min-height: 58px !important; }
+}
+@media (max-width: 620px) {
+  #view-characters .character-card {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+    padding: 16px !important;
+    min-height: 0 !important;
+  }
+  #view-characters .character-portrait-column,
+  #view-characters .character-portrait-column .character-portrait,
+  #view-characters .character-portrait-column .character-placeholder {
+    height: min(110vw, 500px) !important;
+    min-height: min(110vw, 500px) !important;
+  }
+  #view-characters .character-card-info { padding: 10px 6px 14px !important; }
+  #view-characters .character-card h3 { font-size: 34px !important; margin-bottom: 18px !important; }
+  #view-characters .character-facts { grid-template-columns: 1fr 1fr !important; gap: 0 12px !important; }
+  #view-characters .character-fact-row { min-height: 56px !important; gap: 8px !important; }
+  #view-characters .character-fact-row dt { font-size: 12px !important; }
+  #view-characters .character-fact-row dd { font-size: 14px !important; }
+}
+
+
+/* v3.7 — skill mastery adjustment, academic calendar, and user-note helper */
+.main-nav{overflow-y:auto;max-height:calc(100vh - 245px);scrollbar-width:thin}
+.calendar-toolbar{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.calendar-toolbar h2{font:700 22px 'Gowun Batang',serif;margin:6px 0}
+.calendar-toolbar p{font-size:10px;color:#8993a2;margin:0}
+.calendar-grade-field{width:190px;flex:none;margin:0}
+.calendar-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:15px}
+.calendar-stat{padding:18px 20px;display:grid;gap:7px}
+.calendar-stat span{font-size:10px;color:#8993a2}
+.calendar-stat strong{font:700 24px 'Gowun Batang',serif;color:#344158}
+.calendar-stat small{font-size:9px;color:#a0a8b4}
+.academic-calendar-timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.calendar-period-card{padding:17px 15px;min-width:0;border-top:3px solid #91a5bd}
+.calendar-period-card.break{border-top-color:#c9ad7c;background:#fbf8f2}
+.calendar-period-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.calendar-period-tag{font-size:9px;color:#718096;background:#eef2f6;padding:4px 7px;border-radius:20px}
+.calendar-period-card.break .calendar-period-tag{background:#f2eadb;color:#9b8055}
+.calendar-period-top strong{font-size:10px;color:#7b8797}
+.calendar-period-card h3{font:700 16px 'Gowun Batang',serif;margin:15px 0 5px;color:#344158}
+.calendar-period-card p{font-size:10px;color:#8993a2;margin:0 0 15px}
+.calendar-period-track{height:6px;background:#edf0f3;border-radius:20px;overflow:hidden}
+.calendar-period-track i{display:block;height:100%;background:#8298b2;border-radius:20px}
+.calendar-period-card.break .calendar-period-track i{background:#c3a576}
+.academic-calendar-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.academic-event-row{display:flex;align-items:flex-start;gap:15px;padding:16px 18px;border-left:3px solid #9aabc0}
+.academic-event-row.exam{border-left-color:#b88e65;background:#fcfaf6}
+.academic-event-row.break{border-left-color:#c6b28f}
+.academic-event-day{min-width:88px;font-size:11px;font-weight:800;color:#8e7650}
+.academic-event-body strong{font:700 14px 'Gowun Batang',serif;color:#344158}
+.academic-event-body p{font-size:10px;line-height:1.65;color:#8993a2;margin:5px 0 0}
+.note-tool-notice{margin-bottom:16px}
+.note-tool-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;align-items:stretch}
+.note-editor-card,.note-result-card{padding:22px;min-width:0}
+.note-editor-card .field-note,.note-result-card .field-note{line-height:1.7}
+.note-textarea{display:block;width:100%;min-height:310px;padding:15px;border:1px solid #e3e7ed;border-radius:9px;background:#fbfcfd;color:#344158;font:12px/1.8 'Noto Sans KR',sans-serif;resize:vertical;outline:none}
+.note-textarea:focus{border-color:#b99a6b;box-shadow:0 0 0 3px rgba(185,154,107,.12)}
+.note-editor-footer,.note-result-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:#929baa;font-size:10px}
+.note-preserve-list{display:grid;gap:9px;padding:16px;background:#f7f5f0;border:1px solid #eee7dc;border-radius:9px;margin:16px 0}
+.note-preserve-list strong{font:700 14px 'Gowun Batang',serif;color:#465269;margin-bottom:3px}
+.note-preserve-list span{font-size:10px;color:#778394}
+.note-preserve-list span::before{content:'✓';color:#9c8055;font-weight:800;margin-right:8px}
+.note-divider{border-top:1px solid #edf0f3;margin:16px 0}
+.note-clear-button{margin-top:10px}
+.note-result-card{margin-top:15px}
+.note-result-textarea{min-height:260px}
+.note-result-footer>div{display:flex;gap:8px;flex-wrap:wrap}
+.note-result-footer button{font-size:10px}
+#view-usernote .full{width:100%}
+@media(max-width:1050px){.academic-calendar-timeline{grid-template-columns:repeat(3,minmax(0,1fr))}.calendar-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.calendar-toolbar{align-items:stretch;flex-direction:column}.calendar-grade-field{width:100%}.academic-calendar-timeline{grid-template-columns:1fr}.academic-calendar-events{grid-template-columns:1fr}.note-tool-grid{grid-template-columns:1fr}.note-textarea{min-height:240px}.note-editor-card,.note-result-card{padding:17px}.note-result-footer{align-items:flex-start;flex-direction:column}.note-result-footer>div{width:100%}.note-result-footer button{flex:1}.calendar-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:780px){.main-nav{max-height:calc(100vh - 205px)}}
+
+
+/* v3.9: character-specific pixel battle portrait sprites */
+.calendar-events-heading{align-items:end;gap:18px}
+.calendar-filter-field{width:190px;flex:none;margin:0}
+.academic-event-row{min-height:98px}
+.academic-event-row.duel{border-left-color:#a7779c;background:#fcf9fd}
+.academic-event-row.assignment{border-left-color:#c4a36d;background:#fdfbf7}
+.academic-event-row.practical{border-left-color:#7196a8;background:#f7fbfd}
+.academic-event-row.class{border-left-color:#8b9baf}
+.academic-event-row.start,.academic-event-row.end{border-left-color:#819b87}
+.academic-event-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.academic-event-tag{display:inline-flex;align-items:center;border-radius:20px;padding:3px 8px;background:#eef1f5;color:#718096;font-size:9px;font-weight:700;white-space:nowrap}
+.academic-event-row.duel .academic-event-tag{background:#f1e7f1;color:#90638d}
+.academic-event-row.assignment .academic-event-tag{background:#f4eddf;color:#97784c}
+.academic-event-row.practical .academic-event-tag{background:#e8f0f3;color:#5f8799}
+.academic-event-row.exam .academic-event-tag{background:#f5e9dc;color:#9b6f43}
+.note-data-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 16px}
+.note-data-summary>div{padding:15px 17px;border:1px solid #e7eaf0;border-radius:12px;background:#fff;display:grid;gap:5px}
+.note-data-summary strong{font:700 19px 'Gowun Batang',serif;color:#3b4960}
+.note-data-summary span{font-size:9px;color:#a18b69;letter-spacing:.12em;font-weight:800}
+.note-prompt-button{margin-top:9px}
+.note-result-textarea.over-limit{border-color:#c76d6d;background:#fffafa;box-shadow:0 0 0 2px rgba(199,109,109,.08)}
+@media(max-width:760px){.calendar-events-heading{align-items:stretch;flex-direction:column}.calendar-filter-field{width:100%}.note-data-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,0 +1,2 @@
+ALKEARS PORTAL v3.10
+Character-specific battle sprite assets removed. Generic male/female player sprite sheets retained. User-note compressor preserved. Academic calendar condensed to 17 key events.
